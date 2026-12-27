@@ -632,3 +632,8 @@ button:focus-visible { outline: 4px solid var(--sun); outline-offset: 4px; }
 .trail-grid button{display:grid;justify-items:center;align-content:start;padding:7px 0;background:white;border:2px solid #e7cfaa;border-radius:20px;font-size:15px;line-height:1.15;min-height:94px}
 .trail-grid button:nth-child(-n+2){background:#c2f8db;border-color:#319d81}
 .trail-grid span,.trail-grid svg{width:54px;height:54px}
+.hub-bottom .captain-link{padding:12px 9px;font-size:clamp(14px,4vw,19px);background:#ffdc77;min-height:52px}
+.captain-back,.captain-picture,.visiting .badges,.visiting .hub-bottom,.visiting .hub-top,.visiting .stars-hud{display:none}
+.visiting .captain-back{display:block;position:absolute;left:50%;transform:translateX(-50%);bottom:calc(10px + var(--safe-b));white-space:nowrap}
+.flat-island.visiting .captain-picture{display:block;position:absolute;width:min(85vw,68vh);top:43%;left:50%;transform:translate(-50%,-50%)}
+@media(max-width:390px){.hub-bottom .trail-menu{font-size:14px;padding:12px 7px}.hub-bottom .album-btn{width:52px;height:52px}}

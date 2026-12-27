@@ -63,6 +63,17 @@ const hub = (() => {
   const pofiBtn = h('button', { class: 'pofi-btn', 'aria-label': 'Pofi' }, pofi);
   const albumBtn = h('button', { class: 'btn btn-round btn-leaf album-btn', 'aria-label': 'Çıkartma albümü', html: ICON.album });
   const parentBtn = h('button', { class: 'parent-btn', 'aria-label': 'Ebeveyn ayarları (basılı tut)', html: ICON.gear });
+  const visit=h('button',{class:'trail-menu captain-link'},'⛵ Kaptan Köpük');
+  const back=h('button',{class:'trail-menu captain-back'},'← Adaya dön');
+  const portrait=h('div',{class:'captain-picture',html:`<svg viewBox="0 0 300 260" role="img" aria-label="Kaptan Köpük"><path fill="#fff7dc" d="M165 24v162h114Z"/><path stroke="#65384a" stroke-width="7" d="M164 18v182"/><g fill="#945138"><circle cx="50" cy="93" r="16"/><circle cx="130" cy="93" r="16"/><ellipse cx="90" cy="165" rx="37" ry="55"/><circle cx="90" cy="118" r="52"/></g><ellipse cx="90" cy="136" rx="34" ry="21" fill="#ffe3b4"/><g fill="#32233b"><circle cx="70" cy="113" r="6"/><circle cx="110" cy="113" r="6"/><ellipse cx="90" cy="129" rx="8" ry="5"/></g><ellipse cx="90" cy="71" rx="42" ry="17" fill="white"/><path stroke="#146b94" stroke-width="11" d="M57 80h66"/><path fill="#ff7158" d="M15 183h273l-40 50H55Z"/><path fill="none" stroke="white" stroke-width="9" d="M5 234q35-17 72 0t72 0t72 0t74 0"/></svg>`});
+  function captainView(on){
+    scr.classList.toggle('visiting',on);
+    island.visit?.(on);
+    stopVoice();
+    (on?back:visit).focus({preventScroll:true});
+  }
+  visit.onclick=()=>captainView(true);
+  back.onclick=()=>captainView(false);
   const menu = h('button',{class:'trail-menu'});
   const panel = h('dialog',{class:'trail-map'});
   const caption=()=>label({tr:'Oyunlar',en:'Games'});
@@ -78,7 +89,7 @@ const hub = (() => {
   }
   menu.onclick=showGames;
   const scr = h('section', { class: 'hub', hidden: true }, canvas, badgeLayer,
-    h('div', { class: 'hub-top' }, parentBtn), h('div', { class: 'hub-bottom' }, albumBtn,menu),panel);
+    h('div', { class: 'hub-top' }, parentBtn), h('div', { class: 'hub-bottom' }, albumBtn,visit,menu),panel,portrait,back);
   app.append(scr);
 
   const zones = GAMES.map(g => ({ id: g.id, title: g.title, icon: ZONE_ICON[g.id], titleText: () => label(g.title) }));
@@ -102,7 +113,7 @@ const hub = (() => {
     if (island) return;
     if(!canvas.getContext('webgl2',{antialias:true,alpha:true,powerPreference:'high-performance'})){
       scr.classList.add('flat-island');
-      island={start:showGames,stop(){},back(){},refreshBadgeNames(){},debug(){},pofiState(){}};
+      island={start(){if(location.hash!=='#kaptan') showGames();},stop(){},back(){},refreshBadgeNames(){},debug(){},pofiState(){}};
       return;
     }
     island = createIsland({
@@ -133,8 +144,9 @@ const hub = (() => {
       refreshStars();
       island.refreshBadgeNames();
       island.start();
+      if(first && location.hash==='#kaptan') captainView(true);
       if (first) setTimeout(() => {
-        if(scr.hidden || panel.open || scr.classList.contains("leaving")) return;
+        if(scr.hidden || scr.classList.contains("visiting") || panel.open || scr.classList.contains("leaving")) return;
         mood(pofi, 'happy');
         island && island.pofiPlay && island.pofiPlay('wave', { once: true });
         say(HELLO[0]); helloI = 1;

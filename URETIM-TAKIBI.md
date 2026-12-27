@@ -55,3 +55,6 @@ Tarih / görev / araç / kaynak varlık / commit SHA / test cihazı / test sonuc
 - Yeni yönergeler yerel Chatterbox Multilingual varsayılan sentetik sesiyle üretildi ve FFmpeg ile düzenlendi. Ses örneği veya çocuk kaydı kullanılmadı. Otomatik mod gelişmiş Türkçe cihaz sesini tercih eder.
 - tools/safari-test.mjs ile 600 görev, hatalı seçimleri içeren 10 tur, 300 karakter pozu ve 12 GLB içindeki 36 klip adı doğrulandı. tools/voice-local-test.mjs ses kaynağını denetler.
 - Telefonda iki yeni oyunun dokunma alanları, Türkçe telaffuz, çevrimdışı başlatma ve gerçek kare hızı kontrol edilmeli.
+
+### Kaptan görünümü
+Alt menüden veya #kaptan ile yakından görünüm. WebGL 2 yoksa çizim gösterilir. Gerçek telefon testi bekliyor.

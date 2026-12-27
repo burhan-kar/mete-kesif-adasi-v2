@@ -545,6 +545,25 @@ export function createIsland({ canvas, badgeLayer, zones, onSelect, onTreehouse,
   skipper.body.position.set(-.69,.51,0);
   ship.add(skipper.body);
   scene.add(ship);
+  let visiting=false, greeting=0;
+  const bay=new THREE.Scene();
+  bay.background=new THREE.Color(0x91e2ff);
+  const lens=new THREE.OrthographicCamera(-2,2,2,-2,.1,60);
+  lens.position.set(0,2.8,10); lens.lookAt(0,1.35,0);
+  const sea=mesh(new THREE.PlaneGeometry(100,100),0x29bed0);
+  sea.rotation.x=-Math.PI/2;bay.add(sea);
+  const light=new THREE.DirectionalLight(0xffefd7,2.3);
+  light.position.set(4,6,5);
+  bay.add(light,new THREE.HemisphereLight(0xffffff,0xe4ceff,2));
+  const launch=boat(), friend=captain();
+  friend.body.position.set(-.72,.54,.18);
+  launch.add(friend.body);bay.add(launch);
+  for(let i=0;i<32;i++){
+    const ripple=mesh(new THREE.SphereGeometry(1,8,5),0xbff9f7);
+    ripple.scale.set(.12+i%4*.055,.016,.06);
+    ripple.position.set((i*7%19-9)*.55,.015,(i*13%29-16)*.33);
+    bay.add(ripple);
+  }
 
   scene.traverse(o => {
     if (o.isMesh) {
@@ -652,6 +671,7 @@ export function createIsland({ canvas, badgeLayer, zones, onSelect, onTreehouse,
   let down = null;
   canvas.addEventListener('pointerdown', e => { down = { x: e.clientX, y: e.clientY, t: performance.now() }; });
   canvas.addEventListener('pointerup', e => {
+    if(visiting){ greeting=clock.getElapsedTime();down=null;return; }
     if (!down) return;
     const moved = Math.hypot(e.clientX - down.x, e.clientY - down.y);
     const quick = performance.now() - down.t < 450;
@@ -702,6 +722,18 @@ export function createIsland({ canvas, badgeLayer, zones, onSelect, onTreehouse,
     const t = clock.getElapsedTime();
     const dt = Math.min(0.05, (now - last) / 1000 || 0.016);
     last = now;
+    if(visiting){
+      const aspect=canvas.clientWidth/Math.max(1,canvas.clientHeight);
+      const half=Math.max(2.45,2.08/aspect);
+      Object.assign(lens,{left:-half*aspect,right:half*aspect,top:half,bottom:-half});
+      lens.updateProjectionMatrix();
+      const age=t-greeting;
+      friend.update(t,age,!reduce.matches);
+      launch.rotation.z=reduce.matches?0:.045*Math.sin(t*2);
+      launch.position.y=reduce.matches?0:.065*Math.sin(t*2.3);
+      renderer.render(bay,lens);
+      return;
+    }
     waves(t);
     const moving = stepTween(now);
     if (!moving) controls.update(dt);
@@ -773,6 +805,11 @@ export function createIsland({ canvas, badgeLayer, zones, onSelect, onTreehouse,
 
   let intro = true;
   return {
+    visit(on){
+      visiting=on;
+      greeting=clock.getElapsedTime();
+      controls.enabled=!on && !tween && !busy;
+    },
     start() {
       if (running) return;
       running = true;
