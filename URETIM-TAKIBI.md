@@ -42,3 +42,8 @@ BLOKE = kullanıcı izni, hesap, ödeme veya teknik erişim gerekiyor
 
 ## Her görevde kaydedilecekler
 Tarih / görev / araç / kaynak varlık / commit SHA / test cihazı / test sonucu / lisans / yeni durum.
+
+## 27 Aralık 2026 • Macera Adası sürüm notları
+- macera 1267941 ve yerel ekleri temel alındı. Tam ses kaydı varsa korunur, yoksa cümleler ayrı işlenir.
+- Önbellek site kapsamına ayrıldı. Ses dosyaları değişince sürüm yenilenir.
+- Node ses testi geçti. Tarayıcı, gerçek cihaz ve çevrimdışı oynanış kontrolü bekliyor.

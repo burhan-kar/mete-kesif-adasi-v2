@@ -1,0 +1,22 @@
+// 3D Pofi'yi sınar: dokununca el sallıyor mu, bitince beklemeye dönüyor mu, konuşunca ağzı açılıyor mu?
+import { chromium } from 'playwright';
+const [,, out = '/tmp', w = '390', h = '844'] = process.argv;
+const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+const p = await b.newPage({ viewport: { width: +w, height: +h }, hasTouch: true });
+const errs = []; p.on('pageerror', e => errs.push(e.message)); p.on('console', m => m.type() === 'error' && errs.push(m.text()));
+await p.goto('http://localhost:8080/'); await p.click('.btn-start');
+const st = () => p.evaluate(() => window.__macera.hub.pofiState());
+const until = async (f, ms = 60000) => { const t = Date.now(); let s; while (Date.now() - t < ms) { s = await st(); if (s && f(s)) return s; await p.waitForTimeout(80); } throw new Error('zaman aşımı ' + JSON.stringify(s)); };
+await p.waitForTimeout(9000);
+await p.evaluate(() => { window.__macera.store.settings.voice = false; });
+const rest = await until(s => s.current === 'idle' && s.weights.wave === 0); console.log('bekleme', rest);
+await p.screenshot({ path: `${out}/pofi-bekleme.png` });
+await p.mouse.click(rest.x * +w, rest.y * +h);
+const up = await until(s => s.current === 'wave' && s.arm > 1.8, 20000); console.log('dokununca', up);
+await p.screenshot({ path: `${out}/pofi-el.png` });
+console.log('bitince', await until(s => s.current === 'idle' && s.weights.wave === 0 && s.weights.idle === 1));
+await p.evaluate(() => window.__macera.hub.pofiTalk(true));
+console.log('konuşurken', await until(s => s.mouth > .8 && s.smile < .1)); await p.screenshot({ path: `${out}/pofi-konusma.png` });
+await p.evaluate(() => window.__macera.hub.pofiTalk(false));
+console.log('susunca', await until(s => s.mouth < .1 && s.smile > .9));
+console.log(errs.length ? 'HATA ' + errs.join('\n') : 'sayfa hatası yok'); await b.close();
