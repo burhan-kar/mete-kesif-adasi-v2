@@ -82,18 +82,26 @@ export function mountCreature(host, id) {
   canvas.setAttribute('aria-hidden', 'true');
   const ctx2d = canvas.getContext('2d');
   let disposed = false;
-  let scene, camera, mixer, model, actions = {}, current = null, finishResolve = null;
+  let holder, poseTime = 0, scene, camera, mixer, model, actions = {}, current = null, finishResolve = null;
 
   const viewer = {
     fallback() { canvas.remove(); host.classList.remove('has-3d'); },
     draw(dt) {
       if (!model) return;
+      if (reducedMotion() && finishResolve) api.idle();
       const w = canvas.clientWidth, h = canvas.clientHeight;
       if (!w || !h) return;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const pw = Math.round(w * dpr), ph = Math.round(h * dpr);
       if (canvas.width !== pw || canvas.height !== ph) { canvas.width = pw; canvas.height = ph; }
       mixer.update(reducedMotion() ? 0 : dt);
+      poseTime += dt;
+      if (!reducedMotion()) {
+        const jump = current === actions.happy && current ? Math.sin(Math.PI*Math.min(1,current.time/current.getClip().duration)) : 0;
+        holder.rotation.y = -.32 + .16*Math.sin(poseTime*1.7) + jump*.42;
+        holder.rotation.z = .045*Math.sin(poseTime*2)*jump;
+        holder.position.y = .09*jump;
+      } else { holder.position.y=0; holder.rotation.set(0,-.32,0); }
       renderer.setPixelRatio(1);
       renderer.setSize(pw, ph, false);
       camera.aspect = pw / ph; camera.updateProjectionMatrix();
@@ -123,7 +131,7 @@ export function mountCreature(host, id) {
     model.traverse(o => { if (o.isMesh && OUTLINED.test(o.name)) solid.push(o); });
     solid.forEach(o => o.add(new THREE.Mesh(o.geometry, ink)));
     restFace(model);
-    const holder = new THREE.Group(); holder.add(model); holder.rotation.y = -0.32; scene.add(holder);
+    holder = new THREE.Group(); holder.add(model); holder.rotation.y = -0.32; scene.add(holder);
 
     camera = new THREE.PerspectiveCamera(30, 1, 0.1, 50);
     camera.position.set(0, 1.2, 4.9); camera.lookAt(0, 1.0, 0);
@@ -158,7 +166,7 @@ export function mountCreature(host, id) {
 
   api.play = (name, { loop = false } = {}) => {
     const a = actions[name];
-    if (!a || disposed) return Promise.resolve();
+    if (!a || disposed || reducedMotion()) return Promise.resolve();
     if (finishResolve) { finishResolve(); finishResolve = null; }
     a.reset();
     a.setLoop(loop ? THREE.LoopRepeat : THREE.LoopOnce, loop ? Infinity : 1);
@@ -169,7 +177,7 @@ export function mountCreature(host, id) {
     if (name !== 'talk') restFace(model);
     return loop ? Promise.resolve() : new Promise(r => { finishResolve = r; });
   };
-  api.idle = () => { if (model) { restFace(model); startIdle(); } };
+  api.idle = () => { finishResolve?.(); finishResolve = null; if (model) { restFace(model); startIdle(); } };
   api.dispose = () => {
     disposed = true;
     viewers.delete(viewer);

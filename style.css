@@ -610,3 +610,25 @@ button:focus-visible { outline: 4px solid var(--sun); outline-offset: 4px; }
 .art3d { pointer-events: none; }
 .has-3d > svg.art { visibility: hidden; }
 .choice.has-3d { padding: 0; }
+
+.trail-head,.trail-row{display:flex;align-items:center;justify-content:center;gap:2vmin}
+.trail-title,.trail-again{font:700 clamp(17px,4vmin,30px) Fredoka,sans-serif;background:#fff9e7;color:#392d60;padding:.45em .85em;border-radius:2em;box-shadow:0 5px #c4a478}
+.trail-again{font-size:30px;padding:0;width:54px;height:54px}
+.trail-row{width:min(94vw,125vmin,850px)}
+.trail-card{flex:1;max-width:min(43vw,36vh);aspect-ratio:1;position:relative;background:linear-gradient(#fffef8,#ffedbd);border:4px solid white;border-radius:26%;box-shadow:0 7px #bb8050,0 12px 18px #26325333;display:flex;align-items:end;justify-content:center;padding:0;opacity:1}
+.trail-pet{display:block;position:relative;aspect-ratio:1}
+.trail-pet>.art{position:absolute;inset:0;width:100%;height:100%}
+.trail-card.lit,.trail-card.hint{background:#92ffda;border-color:#116358;box-shadow:0 7px #116358}
+.trail-card.lit:before{content:'★';position:absolute;top:-14%;right:3%;font-size:clamp(26px,7vmin,52px);color:#ffbc18;text-shadow:0 2px #68331b;z-index:1}
+@media(prefers-reduced-motion:no-preference){.trail-card.lit{transform:translateY(-6%);transition:transform .16s}}
+.flat-island{background:linear-gradient(#58c3ef,#cdf4fc 58%,#49bfb3 59%,#3889bc)}
+.trail-menu,.trail-map{color:var(--ink);background:#fff8df;border:4px solid var(--ink);box-shadow:0 6px var(--ink);border-radius:28px;font-weight:700}
+.trail-menu{padding:12px 22px;font-size:21px;margin-bottom:6px}
+.trail-map{margin:auto;width:min(94vw,720px);max-height:85vh;padding:0 14px 18px;overflow:auto;overscroll-behavior:contain}
+.trail-map::backdrop{background:#221949aa}
+.trail-bar{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:10px 0;font-size:24px;background:#fff8df}
+.trail-bar button{width:48px;height:48px;border-radius:50%;background:#ffcf66;border:2px solid var(--ink);font-size:30px}
+.trail-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(95px,1fr));gap:9px}
+.trail-grid button{display:grid;justify-items:center;align-content:start;padding:7px 0;background:white;border:2px solid #e7cfaa;border-radius:20px;font-size:15px;line-height:1.15;min-height:94px}
+.trail-grid button:nth-child(-n+2){background:#c2f8db;border-color:#319d81}
+.trail-grid span,.trail-grid svg{width:54px;height:54px}

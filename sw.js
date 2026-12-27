@@ -1,6 +1,6 @@
 // İnternetsiz çalışma: tüm dosyalar ilk açılışta önbelleğe alınır.
 const PREFIX = 'mete:' + self.registration.scope + ':';
-const VERSION = PREFIX + 'macera-59eb90892e';
+const VERSION = PREFIX + 'macera-388262e4aa';
 const FILES = [
   "./",
   "index.html",

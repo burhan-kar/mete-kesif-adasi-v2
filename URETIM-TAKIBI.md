@@ -47,3 +47,11 @@ Tarih / görev / araç / kaynak varlık / commit SHA / test cihazı / test sonuc
 - macera 1267941 ve yerel ekleri temel alındı. Tam ses kaydı varsa korunur, yoksa cümleler ayrı işlenir.
 - Önbellek site kapsamına ayrıldı. Ses dosyaları değişince sürüm yenilenir.
 - Node ses testi geçti. Tarayıcı, gerçek cihaz ve çevrimdışı oynanış kontrolü bekliyor.
+
+## 27 Aralık 2026 • Ada keşif güncellemesi • Testte
+- Oyunlar menüsü 17 etkinliğe doğrudan erişim sağlar. WebGL 2 yoksa liste açılır.
+- Büyük Küçük ve Pati Sırası beşer tur sürer. Tekrar gösterme, ipucu ve yıldız ilerlemesi var.
+- Kaptan Köpük özgün Three.js parça modeli. Baş, göz ve kol hareketleri kodla yönetilir. Tekne dokunuşunda halka ve selamlama görünür. Yeni iskeletli GLB üretilmedi.
+- Yeni yönergeler yerel Chatterbox Multilingual varsayılan sentetik sesiyle üretildi ve FFmpeg ile düzenlendi. Ses örneği veya çocuk kaydı kullanılmadı. Otomatik mod gelişmiş Türkçe cihaz sesini tercih eder.
+- tools/safari-test.mjs ile 600 görev, hatalı seçimleri içeren 10 tur, 300 karakter pozu ve 12 GLB içindeki 36 klip adı doğrulandı. tools/voice-local-test.mjs ses kaynağını denetler.
+- Telefonda iki yeni oyunun dokunma alanları, Türkçe telaffuz, çevrimdışı başlatma ve gerçek kare hızı kontrol edilmeli.

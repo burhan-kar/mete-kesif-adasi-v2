@@ -337,3 +337,4 @@ Object.assign(ZONE_ICON, {
     <circle cx="50" cy="44" r="24" fill="#FFD43B" ${S}/>
     <path d="M30 88 a14 14 0 0 1 4 -27 a18 18 0 0 1 34 -2 a13 13 0 0 1 2 29z" fill="#F2F4FA" ${S}/>`, '0 0 100 100'),
 });
+Object.assign(ZONE_ICON,{boylar:animalSVG('kopek'),izler:animalSVG('tavsan')});

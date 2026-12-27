@@ -1,3 +1,4 @@
+import { captain } from './captain.js';
 // 3D Macera Adası: low-poly, prosedürel (tüm modeller kodla üretilir, dış dosya yok)
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
@@ -540,6 +541,9 @@ export function createIsland({ canvas, badgeLayer, zones, onSelect, onTreehouse,
     clouds.push(c);
   }
   const ship = boat();
+  const skipper=captain();
+  skipper.body.position.set(-.69,.51,0);
+  ship.add(skipper.body);
   scene.add(ship);
 
   scene.traverse(o => {
@@ -656,11 +660,14 @@ export function createIsland({ canvas, badgeLayer, zones, onSelect, onTreehouse,
     const r = canvas.getBoundingClientRect();
     ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
     ray.setFromCamera(ndc, camera);
-    const hits = ray.intersectObjects([center, pofi.group, ...zoneObjs.map(z => z.group)], true);
+    const hits = ray.intersectObjects([center, ship, pofi.group, ...zoneObjs.map(z => z.group)], true);
     if (!hits.length) return;
     let o = hits[0].object;
-    while (o && !o.userData.zone && o !== center && o !== pofi.group) o = o.parent;
-    if (o === pofi.group) { pofi.play('wave', { once: true }); (onPofi || onTreehouse) && (onPofi || onTreehouse)(); }
+    while (o && !o.userData.zone && o !== ship && o !== center && o !== pofi.group) o = o.parent;
+    if (o === ship) {
+      ship.userData.splash = clock.getElapsedTime();
+      if (pofi.ready) pofi.play('wave', {once:true});
+    } else if (o === pofi.group) { pofi.play('wave', { once: true }); (onPofi || onTreehouse) && (onPofi || onTreehouse)(); }
     else if (o === center) onTreehouse && onTreehouse();
     else if (o) select(o.userData.zone);
   });
@@ -685,6 +692,10 @@ export function createIsland({ canvas, badgeLayer, zones, onSelect, onTreehouse,
   // ---------- Döngü ----------
   let running = false, raf = 0, last = 0;
   const clock = new THREE.Clock();
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const wake = new THREE.Mesh(new THREE.RingGeometry(.91,1,40),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,depthWrite:false}));
+  wake.rotation.x=-Math.PI/2;
+  scene.add(wake);
   function frame(now) {
     if (!running) return;
     raf = requestAnimationFrame(frame);
@@ -702,7 +713,18 @@ export function createIsland({ canvas, badgeLayer, zones, onSelect, onTreehouse,
     });
     const ba = t * 0.06;
     ship.position.set(Math.sin(ba) * 29, Math.sin(t * 1.4) * 0.12, Math.cos(ba) * 21);
+    const age = t - (ship.userData.splash ?? -10);
+    const motion = !reduce.matches;
+    if (motion && age<1) ship.position.y += Math.sin(age*Math.PI)*.9;
+    wake.visible = age<1.5;
+    if (wake.visible) {
+      wake.position.set(ship.position.x,.09,ship.position.z);
+      wake.scale.setScalar(motion ? 1+age*2 : 2);
+      wake.material.opacity=.9*(1-age/1.5);
+    }
     ship.rotation.y = ba + Math.PI;
+    skipper.body.rotation.y = Math.atan2(camera.position.x-ship.position.x,camera.position.z-ship.position.z)-ship.rotation.y;
+    skipper.update(t,age,motion);
     ship.rotation.z = Math.sin(t * 1.2) * 0.06;
     center.userData.flag.rotation.x = Math.sin(t * 3) * 0.25;
     if (pofi.ready) {
@@ -717,6 +739,10 @@ export function createIsland({ canvas, badgeLayer, zones, onSelect, onTreehouse,
 
     zoneObjs.forEach(z => {
       const u = z.lm.userData;
+      if (u.sprouts && motion) u.sprouts.forEach((stem,i)=>{
+        stem.rotation.z=.09*Math.sin(t*2+i);
+        if(z.id==='izler') stem.position.y=.4*Math.max(0,Math.sin(3*t-i*2));
+      });
       if (u.balloons) u.balloons.forEach(({ b, line, base, phase }) => {
         b.position.set(base.x + Math.sin(t * 0.8 + phase) * 0.12, base.y + Math.sin(t * 1.3 + phase) * 0.15, base.z);
         line.geometry.setFromPoints([u.anchor, new THREE.Vector3(b.position.x, b.position.y - 0.6, b.position.z)]);
@@ -1118,3 +1144,38 @@ Object.assign(LANDMARKS, {
     return g;
   },
 });
+
+// Üç çiçek ve üç zıplayan tavşan, görevlerin görsel ipuçları.
+function grove(bunnies) {
+  const group=new THREE.Group();
+  group.userData.sprouts=[-1,0,1].map((x,i)=>{
+    const plant=new THREE.Group();
+    function oval(color,y,w,h,dx=0,z=0){
+      const o=mesh(new THREE.SphereGeometry(1,12,8),color);
+      o.scale.set(w,h,w); o.position.set(dx,y,z); plant.add(o);
+      return o;
+    }
+    const tint=[C.pink,C.gold,C.blue][i];
+    if(bunnies){
+      oval(tint,.54,.52,.63);
+      for(const d of [-1,1]){
+        oval(C.cream,1.75,.16,.54,d*.23).rotation.z=-d*.21;
+        oval(C.plum,1.16,.065,.09,d*.2,.48);
+      }
+      oval(C.cream,1.14,.55,.51);
+      oval(C.pink,1.05,.08,.06,0,.53);
+    }else{
+      oval(C.leaf3,.65,.09,.74);
+      oval(C.leaf,.55,.19,.48,.24).rotation.z=-.75;
+      for(let j=0;j<6;j++){
+        const a=j*Math.PI/3;
+        oval(tint,1.44+.35*Math.sin(a),.24,.24,.35*Math.cos(a));
+      }
+      oval(C.cream,1.44,.29,.29,0,.16);
+      plant.scale.setScalar(.65+i*.38);
+    }
+    plant.position.x=x*1.34;group.add(plant);return plant;
+  });
+  return group;
+}
+Object.assign(LANDMARKS,{boylar:()=>grove(false),izler:()=>grove(true)});

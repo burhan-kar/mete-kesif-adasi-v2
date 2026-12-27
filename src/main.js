@@ -1,3 +1,4 @@
+import {sizeGame,stepsGame} from './games/safari.js';
 // Mete'nin Macera Adası — giriş noktası
 import { createIsland } from './island/island.js';
 import { ZONE_ICON, ICON, ANIMALS, animalSVG } from './core/art.js';
@@ -26,7 +27,7 @@ import vehicles from './games/vehicles.js';
 import weather from './games/weather.js';
 
 // İç halka (çift sıra) ve dış halka (tek sıra) dönüşümlü dizilir
-const GAMES = [animals, coloring, balloons, letters, numbers, puzzle, shapes, feed, memory, patterns, music, peekaboo, emotions, vehicles, weather];
+const GAMES = [animals, coloring, balloons, letters, numbers, puzzle, shapes, feed, memory, patterns, music, peekaboo, emotions, vehicles, weather, sizeGame, stepsGame];
 const app = document.getElementById('app');
 
 // ---------- Açılış ----------
@@ -62,8 +63,22 @@ const hub = (() => {
   const pofiBtn = h('button', { class: 'pofi-btn', 'aria-label': 'Pofi' }, pofi);
   const albumBtn = h('button', { class: 'btn btn-round btn-leaf album-btn', 'aria-label': 'Çıkartma albümü', html: ICON.album });
   const parentBtn = h('button', { class: 'parent-btn', 'aria-label': 'Ebeveyn ayarları (basılı tut)', html: ICON.gear });
+  const menu = h('button',{class:'trail-menu'});
+  const panel = h('dialog',{class:'trail-map'});
+  const caption=()=>label({tr:'Oyunlar',en:'Games'});
+  function showGames(){
+    if(panel.open || scr.classList.contains('leaving')) return;
+    const close=h('button',{'aria-label':label({tr:'Kapat',en:'Close'}),onclick:()=>panel.close()},'×');
+    const items=[sizeGame,stepsGame,...GAMES.slice(0,-2)].map(game=>
+      h('button',{onclick:()=>{
+        panel.close();stopVoice();sfx.tap();openGame(game);
+      }},h('span',{html:ZONE_ICON[game.id]}),label(game.title)));
+    panel.replaceChildren(h('div',{class:'trail-bar'},caption(),close),h('div',{class:'trail-grid'},items));
+    panel.showModal();
+  }
+  menu.onclick=showGames;
   const scr = h('section', { class: 'hub', hidden: true }, canvas, badgeLayer,
-    h('div', { class: 'hub-top' }, parentBtn), h('div', { class: 'hub-bottom' }, albumBtn));
+    h('div', { class: 'hub-top' }, parentBtn), h('div', { class: 'hub-bottom' }, albumBtn,menu),panel);
   app.append(scr);
 
   const zones = GAMES.map(g => ({ id: g.id, title: g.title, icon: ZONE_ICON[g.id], titleText: () => label(g.title) }));
@@ -85,6 +100,11 @@ const hub = (() => {
 
   function ensure() {
     if (island) return;
+    if(!canvas.getContext('webgl2',{antialias:true,alpha:true,powerPreference:'high-performance'})){
+      scr.classList.add('flat-island');
+      island={start:showGames,stop(){},back(){},refreshBadgeNames(){},debug(){},pofiState(){}};
+      return;
+    }
     island = createIsland({
       canvas, badgeLayer, zones,
       async onSelect(id, phase) {
@@ -103,6 +123,7 @@ const hub = (() => {
 
   return {
     show(first = false) {
+      menu.textContent=caption();
       ensure();
       playMusic('island');
       startAmbience();
@@ -113,6 +134,7 @@ const hub = (() => {
       island.refreshBadgeNames();
       island.start();
       if (first) setTimeout(() => {
+        if(scr.hidden || panel.open || scr.classList.contains("leaving")) return;
         mood(pofi, 'happy');
         island && island.pofiPlay && island.pofiPlay('wave', { once: true });
         say(HELLO[0]); helloI = 1;
@@ -120,7 +142,7 @@ const hub = (() => {
     },
     hide() { island && island.stop(); scr.hidden = true; },
     back() { island && island.back(); },
-    relabel() { island && island.refreshBadgeNames(); },
+    relabel() { menu.textContent=caption(); island && island.refreshBadgeNames(); },
     pofiPlay(n, o) { island && island.pofiPlay && island.pofiPlay(n, o); },
     pofiTalk(on) { island && island.pofiTalk && island.pofiTalk(on); },
     debug() { return island && island.debug(); },
@@ -309,7 +331,7 @@ function openParent() {
       h('label', {}, 'Titreşim'),
       seg('Titreşim', s.haptics, [[true, 'Açık'], [false, 'Kapalı']], v => { s.haptics = v; buzz(HAPTIC.good); }),
       h('label', {}, 'Seslendirmeyi dinle ve seç'),
-      seg('Ses kaynağı', !!s.localVoice, [[false, 'Hazır klip'], [true, 'Cihaz']], v => {
+      seg('Ses kaynağı', s.localVoice ?? 'auto', [['auto','Otomatik'],[false, 'Klip'], [true, 'Cihaz']], v => {
         s.localVoice = v;
         say({ tr: 'Merhaba! Ben Pofi. Adada bir yere dokun, oyuna başlayalım!', en: "Hi! I'm Pofi. Tap a place on the island to play!" });
       }),
@@ -318,7 +340,7 @@ function openParent() {
       h('div', { class: 'parent-stats' },
         h('span', {}, `Yıldız: ${store.stars}`), h('span', {}, `Çıkartma: ${store.stickers.length}/${ANIMALS.length}`)),
       reset,
-      h('p', { class: 'hint' }, 'Cihaz seçeneği yalnızca yerel sesleri kullanır. Seçilen kaynak yoksa diğeri denenir. Hız ayarı cihaz sesi içindir.')));
+      h('p', { class: 'hint' }, 'Otomatik mod gelişmiş yerel Türkçe sesi tercih eder. Cihaz seçeneği yalnızca yerel sesleri kullanır. Seçilen kaynak yoksa diğeri denenir. Hız ayarı cihaz sesi içindir.')));
   document.body.append(ov);
   close.addEventListener('click', () => { sfx.tap(); ov.classList.add('out'); setTimeout(() => ov.remove(), 250); });
 }

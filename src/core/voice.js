@@ -137,7 +137,9 @@ export async function speak(parts) {
     for (const part of parts) {
       if (my !== token) return;
       const local = pickVoice(part.lang);
-      const preferLocal = store.settings.localVoice && local;
+      const mode = store.settings.localVoice ?? 'auto';
+      const preferLocal = local && (mode === true ||
+        (mode === 'auto' && part.lang === 'tr' && QUALITY.test(local.name)));
       if (preferLocal) {
         const played = await speakNative(part, local);
         if (my !== token) return;
