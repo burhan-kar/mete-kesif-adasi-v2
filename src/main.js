@@ -1,3 +1,4 @@
+import { captainTips, captainTitle } from './island/captainText.js';
 import {sizeGame,stepsGame} from './games/safari.js';
 // Mete'nin Macera Adası — giriş noktası
 import { createIsland } from './island/island.js';
@@ -66,10 +67,24 @@ const hub = (() => {
   const visit=h('button',{class:'trail-menu captain-link'},'⛵ Kaptan Köpük');
   const back=h('button',{class:'trail-menu captain-back'},'← Adaya dön');
   const portrait=h('div',{class:'captain-picture',html:`<svg viewBox="0 0 300 260" role="img" aria-label="Kaptan Köpük"><path fill="#fff7dc" d="M165 24v162h114Z"/><path stroke="#65384a" stroke-width="7" d="M164 18v182"/><g fill="#945138"><circle cx="50" cy="93" r="16"/><circle cx="130" cy="93" r="16"/><ellipse cx="90" cy="165" rx="37" ry="55"/><circle cx="90" cy="118" r="52"/></g><ellipse cx="90" cy="136" rx="34" ry="21" fill="#ffe3b4"/><g fill="#32233b"><circle cx="70" cy="113" r="6"/><circle cx="110" cy="113" r="6"/><ellipse cx="90" cy="129" rx="8" ry="5"/></g><ellipse cx="90" cy="71" rx="42" ry="17" fill="white"/><path stroke="#146b94" stroke-width="11" d="M57 80h66"/><path fill="#ff7158" d="M15 183h273l-40 50H55Z"/><path fill="none" stroke="white" stroke-width="9" d="M5 234q35-17 72 0t72 0t72 0t74 0"/></svg>`});
+  const heading=h('strong'), clue=h('span',{'aria-live':'polite'});
+  const guide=h('div',{class:'captain-caption'},heading,clue);
+  let tip=0;
+  function nextTip(){
+    tip=(tip+1)%captainTips.length;
+    clue.textContent=label(captainTips[tip]);
+    say(captainTips[tip]);
+  }
   function captainView(on){
     scr.classList.toggle('visiting',on);
     island.visit?.(on);
     stopVoice();
+    if(on){
+      tip=0;
+      heading.textContent=label(captainTitle);
+      clue.textContent=island.visit?label(captainTips[0]):'';
+      if(island.visit){stopAmbience();say(captainTips[0]);}
+    }else startAmbience();
     (on?back:visit).focus({preventScroll:true});
   }
   visit.onclick=()=>captainView(true);
@@ -89,7 +104,7 @@ const hub = (() => {
   }
   menu.onclick=showGames;
   const scr = h('section', { class: 'hub', hidden: true }, canvas, badgeLayer,
-    h('div', { class: 'hub-top' }, parentBtn), h('div', { class: 'hub-bottom' }, albumBtn,visit,menu),panel,portrait,back);
+    h('div', { class: 'hub-top' }, parentBtn), h('div', { class: 'hub-bottom' }, albumBtn,visit,menu),panel,portrait,guide,back);
   app.append(scr);
 
   const zones = GAMES.map(g => ({ id: g.id, title: g.title, icon: ZONE_ICON[g.id], titleText: () => label(g.title) }));
@@ -125,7 +140,7 @@ const hub = (() => {
         openGame(GAMES.find(g => g.id === id), cur);
       },
       onTreehouse: talk,
-      onPofi: talk,
+      onPofi: talk, onCaptain:nextTip,
     });
   }
 

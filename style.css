@@ -125,7 +125,7 @@ button:focus-visible { outline: 4px solid var(--sun); outline-offset: 4px; }
 /* ---------- Ada ---------- */
 .hub { position: absolute; inset: 0; }
 .world { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
-.badges { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.badges { isolation: isolate; position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
 .zone-badge {
   position: absolute; left: 0; top: 0; pointer-events: auto;
   background: none; border: 0; padding: 0 0 6px;
@@ -156,10 +156,13 @@ button:focus-visible { outline: 4px solid var(--sun); outline-offset: 4px; }
 .parent-btn.holding { animation: hold var(--hold, 1500ms) linear forwards; }
 @keyframes hold { to { --p: 100; } }
 .hub-bottom {
-  position: absolute; left: calc(10px + var(--safe-l)); right: calc(16px + var(--safe-r)); bottom: calc(10px + var(--safe-b));
-  display: flex; justify-content: space-between; align-items: flex-end; pointer-events: none;
+  position: absolute; left: calc(10px + var(--safe-l)); right: calc(10px + var(--safe-r)); bottom: calc(12px + var(--safe-b));
+  display: flex; justify-content: space-between; align-items: center; gap: 8px; pointer-events: none;
 }
 .hub-bottom > * { pointer-events: auto; }
+.hub-bottom .trail-menu { min-height: 52px; margin: 0; line-height: 1.1; }
+.hub-bottom .album-btn { flex: none; }
+.hub.leaving .hub-bottom > * { pointer-events: none; }
 .pofi-btn { background: none; border: 0; padding: 0; }
 .hub-mascot { width: clamp(84px, 14vmin, 120px); }
 .album-btn { width: 70px; height: 70px; background: #fff; }
@@ -624,7 +627,15 @@ button:focus-visible { outline: 4px solid var(--sun); outline-offset: 4px; }
 .flat-island{background:linear-gradient(#58c3ef,#cdf4fc 58%,#49bfb3 59%,#3889bc)}
 .trail-menu,.trail-map{color:var(--ink);background:#fff8df;border:4px solid var(--ink);box-shadow:0 6px var(--ink);border-radius:28px;font-weight:700}
 .trail-menu{padding:12px 22px;font-size:21px;margin-bottom:6px}
-.trail-map{margin:auto;width:min(94vw,720px);max-height:85vh;padding:0 14px 18px;overflow:auto;overscroll-behavior:contain}
+.trail-map {
+  --edge-x: max(10px, var(--safe-l), var(--safe-r));
+  --edge-y: max(14px, var(--safe-t), var(--safe-b));
+  margin: auto; width: min(94vw, 720px, calc(100vw - 2 * var(--edge-x)));
+  max-height: min(88vh, calc(100vh - 2 * var(--edge-y)));
+  max-height: min(88dvh, calc(100dvh - 2 * var(--edge-y)));
+  padding: 0 clamp(8px, 2.5vw, 16px) 18px;
+  overflow: auto; overscroll-behavior: contain; scroll-padding-top: 74px;
+}
 .trail-map::backdrop{background:#221949aa}
 .trail-bar{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:10px 0;font-size:24px;background:#fff8df}
 .trail-bar button{width:48px;height:48px;border-radius:50%;background:#ffcf66;border:2px solid var(--ink);font-size:30px}
@@ -633,7 +644,42 @@ button:focus-visible { outline: 4px solid var(--sun); outline-offset: 4px; }
 .trail-grid button:nth-child(-n+2){background:#c2f8db;border-color:#319d81}
 .trail-grid span,.trail-grid svg{width:54px;height:54px}
 .hub-bottom .captain-link{padding:12px 9px;font-size:clamp(14px,4vw,19px);background:#ffdc77;min-height:52px}
-.captain-back,.captain-picture,.visiting .badges,.visiting .hub-bottom,.visiting .hub-top,.visiting .stars-hud{display:none}
+.captain-caption,.captain-back,.captain-picture,.visiting .badges,.visiting .hub-bottom,.visiting .hub-top,.visiting .stars-hud{display:none}
 .visiting .captain-back{display:block;position:absolute;left:50%;transform:translateX(-50%);bottom:calc(10px + var(--safe-b));white-space:nowrap}
 .flat-island.visiting .captain-picture{display:block;position:absolute;width:min(85vw,68vh);top:43%;left:50%;transform:translate(-50%,-50%)}
-@media(max-width:390px){.hub-bottom .trail-menu{font-size:14px;padding:12px 7px}.hub-bottom .album-btn{width:52px;height:52px}}
+/* Başlık dokunmaları doğrudan sahneye geçirir. */
+.visiting .captain-caption {
+  position: absolute; top: calc(10px + var(--safe-t));
+  left: calc(10px + var(--safe-l)); right: calc(10px + var(--safe-r));
+  display: grid; justify-items: center; gap: 2px; pointer-events: none;
+  text-align: center; line-height: 1.15; color: var(--ink);
+}
+.captain-caption strong {
+  font-size: clamp(21px, 5vmin, 34px); font-weight: 700;
+  padding: 6px 18px; border-radius: 22px;
+  background: var(--cream); border: 3px solid var(--ink);
+}
+.captain-caption span {
+  background: var(--ink); color: white; border-radius: 16px;
+  padding: 5px 12px; font-size: clamp(14px, 3.6vmin, 18px);
+}
+.visiting .captain-back { min-height: 48px; }
+@media (max-width: 430px), (max-height: 480px) {
+  .hub-bottom .trail-menu { font-size: clamp(14px, 3.9vw, 16px); padding: 9px 8px; min-height: 48px; }
+  .hub-bottom .album-btn { width: 52px; height: 52px; }
+  .trail-grid { grid-template-columns: repeat(auto-fit, minmax(85px, 1fr)); gap: 7px; }
+  .trail-grid button { font-size: 14px; overflow-wrap: anywhere; }
+}
+@media (orientation: landscape) and (max-height: 540px) {
+  .trail-bar { padding: 5px 0; font-size: 21px; }
+  .visiting .captain-caption {
+    top: calc(6px + var(--safe-t)); justify-items: start;
+    right: auto; max-width: min(41vw, 240px); text-align: left;
+  }
+  .captain-caption strong { font-size: 17px; padding: 3px 10px; }
+  .captain-caption span { font-size: 13px; padding: 4px 9px; }
+  .visiting .captain-back {
+    left: calc(10px + var(--safe-l)); transform: none;
+    bottom: calc(4px + var(--safe-b)); padding: 6px 12px; font-size: 16px;
+  }
+}

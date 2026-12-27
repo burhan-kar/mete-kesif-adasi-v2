@@ -58,3 +58,10 @@ Tarih / görev / araç / kaynak varlık / commit SHA / test cihazı / test sonuc
 
 ### Kaptan görünümü
 Alt menüden veya #kaptan ile yakından görünüm. WebGL 2 yoksa çizim gösterilir. Gerçek telefon testi bekliyor.
+
+## 27 Aralık 2026 • Mercan yelkenlisi ve Köpük Koyu
+- Altı görevli ajanla ilk ortak geliştirme turu. Özgün Three.js model ve hareketler, yükleme gerektirmeyen Web Audio sesleri. Yeni ücretli araç veya üyelik yok.
+- Kaptanın bileği, yüzü, fuları ve şapkası detaylandırıldı. Tekneye dokununca su halkası, stereo su sesi ve el sallama birlikte çalışır. Koyda deniz feneri, üç martı ve esneyen yelken gözlemlenir. Yeni sorular cihazın yerel okuyucusunu kullanır.
+- Oyunların ilk turuna ve hatalı seçimlere yönlendirici işaretler eklendi. Mobil kontroller ve yatay ekran yerleşimi yenilendi.
+- node tools/bay-test.mjs ile 300 poz, node tools/safari-test.mjs ile 600 görev ve 10 tam tur, node tools/voice-local-test.mjs ile 276 klip kontrolü geçti. Blender model önizlemesi sonrası kamera uzaklığı ve kanat kontrastı düzeltildi.
+- Sonraki hedefler mobil tarayıcıda performans, sahne ışık ve malzeme kalitesi, ses dengesi, okuma gerektirmeyen görevlerin genişletilmesi. Gerçek cihaz ve tarayıcı testi bekliyor.

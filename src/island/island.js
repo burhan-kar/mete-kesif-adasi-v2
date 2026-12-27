@@ -1,3 +1,6 @@
+import { harbor } from './harbor.js';
+import { launchBoat } from './launch.js';
+import { seaSounds } from '../core/seaSounds.js';
 import { captain } from './captain.js';
 // 3D Macera Adası: low-poly, prosedürel (tüm modeller kodla üretilir, dış dosya yok)
 import * as THREE from 'three';
@@ -419,7 +422,7 @@ const LANDMARKS = {
 };
 
 // ---------- Ana fonksiyon ----------
-export function createIsland({ canvas, badgeLayer, zones, onSelect, onTreehouse, onPofi }) {
+export function createIsland({ canvas, badgeLayer, zones, onSelect, onTreehouse, onPofi, onCaptain }) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
   renderer.shadowMap.enabled = true;
@@ -548,21 +551,33 @@ export function createIsland({ canvas, badgeLayer, zones, onSelect, onTreehouse,
   let visiting=false, greeting=0;
   const bay=new THREE.Scene();
   bay.background=new THREE.Color(0x91e2ff);
-  const lens=new THREE.OrthographicCamera(-2,2,2,-2,.1,60);
-  lens.position.set(0,2.8,10); lens.lookAt(0,1.35,0);
-  const sea=mesh(new THREE.PlaneGeometry(100,100),0x29bed0);
+  const lens=new THREE.OrthographicCamera(-2,2,2,-2,.1,100);
+  lens.position.set(0,7.15,40); lens.lookAt(0,1.35,0);
+  const seaGeo=new THREE.PlaneGeometry(100,100,1,64);
+  const depth=[];
+  for(let i=0;i<seaGeo.attributes.position.count;i++){
+    const f=THREE.MathUtils.clamp((seaGeo.attributes.position.getY(i)+26)/40,0,1);
+    depth.push(...new THREE.Color(0x09669c).lerp(new THREE.Color(0x38d5c5),f).toArray());
+  }
+  seaGeo.setAttribute('color',new THREE.Float32BufferAttribute(depth,3));
+  const sea=mesh(seaGeo,0xffffff,{vertexColors:true});
   sea.rotation.x=-Math.PI/2;bay.add(sea);
   const light=new THREE.DirectionalLight(0xffefd7,2.3);
   light.position.set(4,6,5);
   bay.add(light,new THREE.HemisphereLight(0xffffff,0xe4ceff,2));
-  const launch=boat(), friend=captain();
+  const updateHarbor=harbor(bay), surf=seaSounds();
+  const launch=launchBoat(), friend=captain(true);
   friend.body.position.set(-.72,.54,.18);
   launch.add(friend.body);bay.add(launch);
+  const ring=new THREE.Mesh(new THREE.RingGeometry(.96,1,56),new THREE.MeshBasicMaterial({color:0xe5ffff,transparent:true,depthWrite:false}));
+  ring.rotation.x=-Math.PI/2;ring.position.y=.036;bay.add(ring);
+  const foam=[];
+  const rippleShape=new THREE.SphereGeometry(1,8,5);
   for(let i=0;i<32;i++){
-    const ripple=mesh(new THREE.SphereGeometry(1,8,5),0xbff9f7);
+    const ripple=mesh(rippleShape,0xbff9f7);
     ripple.scale.set(.12+i%4*.055,.016,.06);
     ripple.position.set((i*7%19-9)*.55,.015,(i*13%29-16)*.33);
-    bay.add(ripple);
+    ripple.userData={home:ripple.position.x,width:ripple.scale.x};foam.push(ripple);bay.add(ripple);
   }
 
   scene.traverse(o => {
@@ -671,7 +686,12 @@ export function createIsland({ canvas, badgeLayer, zones, onSelect, onTreehouse,
   let down = null;
   canvas.addEventListener('pointerdown', e => { down = { x: e.clientX, y: e.clientY, t: performance.now() }; });
   canvas.addEventListener('pointerup', e => {
-    if(visiting){ greeting=clock.getElapsedTime();down=null;return; }
+    if(visiting){
+      if(down && Math.hypot(e.clientX-down.x,e.clientY-down.y)<15){
+        greeting=clock.getElapsedTime();surf.splash();onCaptain?.();
+      }
+      down=null;return;
+    }
     if (!down) return;
     const moved = Math.hypot(e.clientX - down.x, e.clientY - down.y);
     const quick = performance.now() - down.t < 450;
@@ -728,7 +748,19 @@ export function createIsland({ canvas, badgeLayer, zones, onSelect, onTreehouse,
       Object.assign(lens,{left:-half*aspect,right:half*aspect,top:half,bottom:-half});
       lens.updateProjectionMatrix();
       const age=t-greeting;
+      updateHarbor(t,!reduce.matches);
+      launch.userData.sailUpdate(t,!reduce.matches);
       friend.update(t,age,!reduce.matches);
+      const u=reduce.matches?0:t;
+      foam.forEach((r,i)=>{
+        r.position.x=r.userData.home+.16*Math.sin(u*.8+i);
+        r.scale.x=r.userData.width*(1+.32*Math.sin(u*1.7+i));
+      });
+      ring.visible=age<1.35 && !reduce.matches;
+      if(ring.visible){
+        ring.scale.set(1.2+age*.85,.5+age*.7,1);
+        ring.material.opacity=.72*(1-age/1.35);
+      }
       launch.rotation.z=reduce.matches?0:.045*Math.sin(t*2);
       launch.position.y=reduce.matches?0:.065*Math.sin(t*2.3);
       renderer.render(bay,lens);
@@ -807,6 +839,7 @@ export function createIsland({ canvas, badgeLayer, zones, onSelect, onTreehouse,
   return {
     visit(on){
       visiting=on;
+      if(on) surf.start(); else surf.stop();
       greeting=clock.getElapsedTime();
       controls.enabled=!on && !tween && !busy;
     },
@@ -822,7 +855,7 @@ export function createIsland({ canvas, badgeLayer, zones, onSelect, onTreehouse,
         animateTo({ dist: home.dist, polar: home.polar, az: 0.35, ms: 2600, done: () => { controls.enabled = true; } });
       }
     },
-    stop() { running = false; cancelAnimationFrame(raf); },
+    stop() { surf.stop(); running = false; cancelAnimationFrame(raf); },
     pofiState() { const v = pofi.group.position.clone(); v.y += 1.4; v.project(camera); return pofi.ready ? { ...pofi.state(), x: (v.x + 1) / 2, y: (1 - v.y) / 2 } : null; },
     debug() { const v = new THREE.Vector3(0, 1.5, 0).project(camera); return { c: [v.x, v.y], cam: camera.position.toArray().map(n => +n.toFixed(1)), t: controls.target.toArray(), fov: camera.fov, aspect: camera.aspect }; },
     /** Oyundan dönüşte kamerayı adaya geri çek */
