@@ -120,3 +120,7 @@ Alt menüden veya #kaptan ile yakından görünüm. WebGL 2 yoksa çizim göster
 - Bakım salonu eylem sözleşmesi `tools/pati-runtime-contract.mjs` ile sabitlendi: Yıka→Wash, Besle→Feed, Sev→Pet, Kutla→Celebrate; düğme, klavye ve `aria-pressed` bağlantıları regresyonda yakalanıyor.
 - Mevcut ada kapsamını korumak için `npm run test:extended` eklendi ve CI'a bağlandı: safari görevleri, koy/bay tekne pozları ve yerel Türkçe/İngilizce ses fallback-mute akışı birlikte doğrulanıyor. Bu testler gerçek Safari/Android cihaz ölçümü değildir.
 - Sonraki adım: Blender veya lisanslı/yetkili üretim yolu ile düzgün topoloji/UV, kısa peluş kürk, göz-kulak-kuyruk iskeleti ve yumuşak ağırlıklar; ardından iPhone/Android gerçek render ve FPS testi.
+
+## 29 Aralık 2026 • Doğrulama özeti • BLOKE (üretim aracı/cihaz erişimi)
+- Son doğrulanmış PR başı `07b46a8` için GLB, mobil paket, bütünlük, bakım animasyon sözleşmesi ve genişletilmiş ada/ses regresyonları PASS; GitHub Actions #52402553171 başarılı.
+- Profesyonel skin rig/kürk deformasyonu ve gerçek iPhone/Android ölçümü bu bulut ortamında yetkili Blender/cihaz erişimi olmadığı için üretilmedi. Teknik prototip final sanat varlığı olarak işaretlenmedi; sonraki adım yetkili modelleme ve gerçek cihaz QA erişimi sağlandığında açılacak.
