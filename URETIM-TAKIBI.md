@@ -107,3 +107,9 @@ Alt menüden veya #kaptan ile yakından görünüm. WebGL 2 yoksa çizim göster
 - Canlı GitHub deposuna bu ZIP’in görsel ikili varlıkları henüz aktarılmadı; doğrulanmamış bağlantı gösterilmeyecek. GitHub'daki `docs/PROFESYONEL-3D-URETIM-PLANI-2026-12-28.md` dosyası plan/QA kapılarını kaydeder.
 - Mevcut otomatik 'Macera Adası geliştirme' görevi aynı Repo'nun bu premium görsel hedefiyle güncellendi, ilk takip koşusu 29.12.2026 10:00 Türkiye saatine planlı (mevcut zamanlama korunarak). Ödeme, hesap açma ve canlı test olmaksızın production değişikliği yasak.
 - Sıradaki kritik teknik adım: paketin yetkili biçimde `premium-pilot/` altına aktarımı ve gerçek telefon testleri; profesyonel GLB pilotu sonraki kalite kapısı.
+
+## 28 Aralık 2026 • Köpük Koyu görevleri • Deneme dalı
+- baeee1e tabanında a86a6de ışık profilleri kaynaklardan birleştirildi. Ana dalın Pati pilotu korunuyor.
+- Kaptan sahnesinde ekrana dokununca üç Türkçe ve İngilizce soru açılır. Martıları sayma, yelken ve deniz feneri görevleri için çizilmiş seçenekler, ipucu, açıklama ve tekrar eklendi. Konuşma için cihazın yerel sesi gerekir.
+- node tools/build.mjs ve node tools/standalone.mjs Kopuk.html tek dosyalık denemeyi oluşturur. 314 kaynak gömülür.
+- bay-quiz-test, bay-test, lighting-test, safari-test ve voice-local-test geçti. Chrome başlatılamadı. Telefon ve tarayıcı kontrolü bekliyor. Canlı sürüm değiştirilmedi.

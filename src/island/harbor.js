@@ -106,7 +106,7 @@ export function harbor(bay) {
     clouds.forEach(({c,x},i)=>{ c.position.x=x+.29*Math.sin(.15*time+i); });
     birds.forEach(({body,wings,phase})=>{
       const a=time*.39+phase;
-      body.position.set(-.54+1.05*Math.sin(a),1.54+.12*Math.sin(2*a)+phase*.45,-10.4+.5*Math.cos(a));
+      body.position.set(-1.08+phase*1.12+.26*Math.sin(a),1.56+.09*Math.sin(2*a)+phase*.2,-10.4+.5*Math.cos(a));
       body.rotation.z=.16*Math.cos(a);
       const flap=.24+.5*Math.sin(5*time+phase*3);
       wings[0].rotation.z=flap;

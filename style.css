@@ -683,3 +683,45 @@ button:focus-visible { outline: 4px solid var(--sun); outline-offset: 4px; }
     bottom: calc(4px + var(--safe-b)); padding: 6px 12px; font-size: 16px;
   }
 }
+
+/* Koydaki üç seçenek, teknenin çevresindeki boşluğu dokunmaya açık bırakır. */
+.bay-answers { display: none; }
+.visiting .bay-answers {
+  position: absolute; z-index: 2;
+  left: calc(10px + var(--safe-l)); right: calc(10px + var(--safe-r));
+  bottom: calc(96px + var(--safe-b)); margin-inline: auto;
+  max-width: 354px; display: grid;
+  grid-template-columns: repeat(3, minmax(48px, 1fr)); gap: clamp(8px, 2vw, 14px);
+  pointer-events: none;
+}
+.bay-answers button {
+  pointer-events: auto; min-width: 48px; min-height: clamp(48px, 9vmin, 68px);
+  position: relative; padding: 7px 4px; border-radius: 22px;
+  background: var(--cream); color: var(--ink); border: 3px solid var(--ink);
+  box-shadow: 0 5px var(--ink); font-weight: 700; line-height: 1.1;
+  font-size: clamp(18px, 4vmin, 27px); overflow-wrap: anywhere;
+  -webkit-text-fill-color: currentColor; opacity: 1;
+}
+.bay-answers button.hint {
+  background: #ffdc77; outline: 3px dashed var(--ink); outline-offset: -8px;
+}
+.bay-answers button.correct {
+  color: #084b40; border-color: #084b40; box-shadow: 0 5px #084b40;
+  background: #9df3c4; outline: none;
+}
+.bay-answers button.correct::after {
+  content: '✓'; position: absolute; right: 0; top: -10px; width: 23px;
+  line-height: 23px; border-radius: 50%; background: #084b40;
+  color: white; font-size: 16px; text-align: center;
+}
+.bay-answers button:focus-visible { box-shadow: 0 0 0 4px white, 0 0 0 7px var(--ink); }
+@media (orientation: landscape) {
+  .visiting .captain-back { left: calc(10px + var(--safe-l)); transform: none; }
+  .visiting .bay-answers {
+    left: auto; bottom: calc(14px + var(--safe-b)); margin-inline: 0;
+    width: clamp(168px, 46vw, 354px);
+    grid-template-columns: repeat(3, minmax(48px, 1fr));
+  }
+}
+.bay-answers svg{display:block;margin:auto;height:clamp(30px,6vmin,42px);max-width:100%}
+.bay-answers button:only-child{grid-column:1/-1}
