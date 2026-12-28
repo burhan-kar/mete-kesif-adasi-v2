@@ -155,6 +155,44 @@ function init(){
   animate();
  }catch(err){console.error('3D pilot not available',err);document.getElementById('fallback').style.display='grid';setMessage('3D açılamadı. Ana oyuna dönebilirsin.')}
 }
+// Small procedural fabric/fur texture. This is a runtime material enhancement,
+// not a substitute for a professionally authored 3D fur groom or UV texture.
+let generatedFurTexture=null;
+function makeFurTexture(){
+ if(generatedFurTexture)return generatedFurTexture;
+ const c=document.createElement('canvas');c.width=512;c.height=512;
+ const ctx=c.getContext('2d');
+ ctx.fillStyle='#ffffff';ctx.fillRect(0,0,512,512);
+ // Fixed pseudorandom seed makes asset appearance stable across sessions.
+ let seed=839711;const rand=()=>{seed=(1664525*seed+1013904223)>>>0;return seed/4294967296};
+ for(let i=0;i<11000;i++){
+  const x=rand()*512,y=rand()*512,len=2+rand()*10;
+  ctx.strokeStyle=i%3===0?'rgba(119,79,45,.07)':i%3===1?'rgba(255,246,226,.55)':'rgba(176,135,98,.095)';
+  ctx.lineWidth=.38+rand()*.8;
+  ctx.beginPath();ctx.moveTo(x,y);ctx.quadraticCurveTo(x+rand()*2-1,y-len*.45,x+(rand()-.5)*3,y-len);ctx.stroke();
+ }
+ generatedFurTexture=new THREE.CanvasTexture(c);
+ generatedFurTexture.wrapS=generatedFurTexture.wrapT=THREE.RepeatWrapping;
+ generatedFurTexture.repeat.set(1.8,1.8);
+ generatedFurTexture.colorSpace=THREE.SRGBColorSpace;
+ generatedFurTexture.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());
+ return generatedFurTexture;
+}
+function styleLoadedModel(root){
+ const furTexture=makeFurTexture();
+ root.traverse(obj=>{
+  if(!obj.isMesh)return;
+  obj.castShadow=true;obj.receiveShadow=true;
+  const meshes=Array.isArray(obj.material)?obj.material:[obj.material];
+  for(const material of meshes){
+   if(!material)return;
+   const name=(material.name||'').toLowerCase();
+   if(['caramel','cream','fur2','warmshadow'].some(s=>name.includes(s))){
+    material.map=furTexture;material.roughness=Math.max(.74,material.roughness);material.needsUpdate=true;
+   }
+  }
+ });
+}
 function loadRealGLB(path){
  // Controlled local model slot: glTF / GLB only, no remote URLs.
  if(!path||!/\.(gltf|glb)$/i.test(path)||path.includes('://')||path.startsWith('/')||path.includes('..')&&!path.startsWith('../assets/characters/'))return;
@@ -167,7 +205,7 @@ function loadRealGLB(path){
   root.scale.multiplyScalar(2.9/height);
   const center=bbox.getCenter(new THREE.Vector3());
   root.position.set(-center.x*(2.9/height),-.1-bbox.min.y*(2.9/height),.4-center.z*(2.9/height));
-  root.traverse(obj=>{if(obj.isMesh){obj.castShadow=true;obj.receiveShadow=true}});
+  styleLoadedModel(root);
   scene.add(root);dog=root;head=null;body=null;tail=null;eyes=[];paws=[];
   clips=animations||[];mixer=clips.length?new THREE.AnimationMixer(root):null;
   const idle=THREE.AnimationClip.findByName(clips,'Idle');
