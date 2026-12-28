@@ -1,0 +1,32 @@
+name: Pati GLB technical quality gates
+
+on:
+  pull_request:
+    paths:
+      - "assets/characters/pati/**"
+      - "pilot-3d/pati.js"
+      - "tools/pack-pati-glb.mjs"
+      - "tools/validate-pati-asset.mjs"
+      - ".github/workflows/pati-asset-qa.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  structural-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Rebuild deterministic binary GLB
+        run: node tools/pack-pati-glb.mjs assets/characters/pati/pati_v01.gltf /tmp/pati_v01.glb
+      - name: Verify committed GLB is reproducible
+        run: cmp /tmp/pati_v01.glb assets/characters/pati/pati_v01.glb
+      - name: Verify buffers, PBR materials and seven clips
+        run: node tools/validate-pati-asset.mjs
+      - name: Verify pilot syntax
+        run: node --check pilot-3d/pati.js

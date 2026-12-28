@@ -151,7 +151,8 @@ function init(){
   const fill=new THREE.PointLight('#a5cfff',30,14);fill.position.set(4,3,5);scene.add(fill);
   addDecor();buildDog();resize();window.addEventListener('resize',resize);
   const query=new URLSearchParams(location.search);
-  loadRealGLB(query.get('model')||'../assets/characters/pati/pati_v01.gltf');
+  const requested=query.get('model');
+  loadRealGLB(requested||'../assets/characters/pati/pati_v01.glb',requested?null:'../assets/characters/pati/pati_v01.gltf');
   animate();
  }catch(err){console.error('3D pilot not available',err);document.getElementById('fallback').style.display='grid';setMessage('3D açılamadı. Ana oyuna dönebilirsin.')}
 }
@@ -193,7 +194,7 @@ function styleLoadedModel(root){
   }
  });
 }
-function loadRealGLB(path){
+function loadRealGLB(path,fallbackPath=null){
  // Controlled local model slot: glTF / GLB only, no remote URLs.
  if(!path||!/\.(gltf|glb)$/i.test(path)||path.includes('://')||path.startsWith('/')||path.includes('..')&&!path.startsWith('../assets/characters/'))return;
  const loader=new GLTFLoader();
@@ -217,7 +218,10 @@ function loadRealGLB(path){
    if(idleClip)mixer.clipAction(idleClip).reset().setLoop(THREE.LoopRepeat,Infinity).play();
   });
   setMessage('Animasyonlu 3D Pati modeli hazır! Bir eşya seç.',true);
- },undefined,()=>{setMessage('3D model yüklenemedi; teknik pilot kullanılıyor.')});
+ },undefined,()=>{
+  if(fallbackPath)return loadRealGLB(fallbackPath,null);
+  setMessage('3D model yüklenemedi; teknik pilot kullanılıyor.');
+ });
 }
 function triggerAnimation(name){
  if(mixer){const clip=THREE.AnimationClip.findByName(clips,name);

@@ -6,7 +6,9 @@
   "scripts": {
     "build": "node tools/build.mjs",
     "dev": "npx http-server -c-1 -p 8080 .",
-    "audio": "node tools/render-audio.mjs"
+    "audio": "node tools/render-audio.mjs",
+    "pati:pack": "node tools/pack-pati-glb.mjs",
+    "test:pati": "node tools/validate-pati-asset.mjs && node --check pilot-3d/pati.js"
   },
   "keywords": [],
   "author": "",

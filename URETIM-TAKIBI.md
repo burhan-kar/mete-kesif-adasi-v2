@@ -107,3 +107,10 @@ Alt menüden veya #kaptan ile yakından görünüm. WebGL 2 yoksa çizim göster
 - Canlı GitHub deposuna bu ZIP’in görsel ikili varlıkları henüz aktarılmadı; doğrulanmamış bağlantı gösterilmeyecek. GitHub'daki `docs/PROFESYONEL-3D-URETIM-PLANI-2026-12-28.md` dosyası plan/QA kapılarını kaydeder.
 - Mevcut otomatik 'Macera Adası geliştirme' görevi aynı Repo'nun bu premium görsel hedefiyle güncellendi, ilk takip koşusu 29.12.2026 10:00 Türkiye saatine planlı (mevcut zamanlama korunarak). Ödeme, hesap açma ve canlı test olmaksızın production değişikliği yasak.
 - Sıradaki kritik teknik adım: paketin yetkili biçimde `premium-pilot/` altına aktarımı ve gerçek telefon testleri; profesyonel GLB pilotu sonraki kalite kapısı.
+
+## 28 Aralık 2026 • Pati ikili GLB ve tekrarlanabilir QA • TESTTE
+- Güncel 7 klipli `pati_v01.gltf`, dış ağ veya ücretli araç kullanmadan tek dosyalı gerçek `pati_v01.glb` varlığına paketlendi. Pilot önce GLB'yi, yüklenemezse kaynak glTF'yi dener.
+- Ücretsiz ve bağımlılıksız QA; GLB başlığı/parçaları, tampon sınırları, 12 PBR malzeme, 59 düğüm, 12 mesh, yedi klip, artan zaman anahtarları ve normalize quaternionları denetler. GLB 128 KB mobil teknik bütçesinin altında olmalıdır.
+- Kaynak ve lisans kaydı `docs/licenses/PATI-V01-TEKNIK-VARLIK.md` dosyasına eklendi; GitHub Actions denetimi tekrarlanabilir paket ile commit edilen GLB'nin byte-byte aynı olmasını şart koşar.
+- Altı uzman kapısı: özgün 3D/PBR yapı ve yazılım QA PASS; yedi hareket kanalı PASS; cezasız bakım akışı korunuyor; yeni ses/veri toplama yok; mobil boyut bütçesi PASS. **Profesyonel sanat ve rig kapısı AÇIK:** mevcut model skinsiz parça animasyonlu teknik prototiptir, onaylı stüdyo Pati kalitesine ulaştığı iddia edilmez.
+- Sonraki adım: Blender veya lisanslı/yetkili üretim yolu ile düzgün topoloji/UV, kısa peluş kürk, göz-kulak-kuyruk iskeleti ve yumuşak deformasyon; ardından iPhone/Android gerçek render ve FPS testi.
