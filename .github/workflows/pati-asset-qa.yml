@@ -7,6 +7,9 @@ on:
       - "pilot-3d/pati.js"
       - "tools/pack-pati-glb.mjs"
       - "tools/validate-pati-asset.mjs"
+      - "tools/pati-mobile-qa.mjs"
+      - "tools/pati-bundle-budget.mjs"
+      - "package.json"
       - ".github/workflows/pati-asset-qa.yml"
   workflow_dispatch:
 
