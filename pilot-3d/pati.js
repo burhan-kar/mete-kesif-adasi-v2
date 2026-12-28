@@ -177,7 +177,7 @@ function loadRealGLB(path){
 }
 function triggerAnimation(name){
  if(mixer){const clip=THREE.AnimationClip.findByName(clips,name);
- if(clip){mixer.stopAllAction();const a=mixer.clipAction(clip);a.reset();a.setLoop(THREE.LoopOnce,1);a.clampWhenFinished=true;a.play();return}}
+ if(clip){mixer.stopAllAction();const a=mixer.clipAction(clip);a.reset();a.setLoop(THREE.LoopOnce,1);a.clampWhenFinished=true;a.play();return}
  }
  currentMode=name.toLowerCase();actionUntil=performance.now()+1050;
 }
