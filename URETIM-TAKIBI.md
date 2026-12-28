@@ -75,3 +75,11 @@ Alt menüden veya #kaptan ile yakından görünüm. WebGL 2 yoksa çizim göster
 - Statik JavaScript sözdizimi kontrolü geçti, GitHub commit'leri doğrulandı. Site açılış testi, telefon performansı ve ses telaffuzu henüz doğrulanmadı.
 - Test planı: `pilot-3d/TEST-VE-KAYIT.md`.
 - Sonraki gerçek üretim: 4 açı özgün Pati konsepti -> indirilebilir GLB -> Blender rig/animasyon -> Three.js animasyonlu GLB doğrulaması.
+
+
+## 28 Aralık 2026 • Görsel kimlik sabitleme ve seri üretim başlangıcı
+- Onaylanan Pati karakteri: dört açı referans; altın peluş kürk, krem alın/göğüs/pati, büyük kehribar göz, turkuaz dikişli tasma, mercan kalp. Tüm varlıklar aynı premium özgün 3D çizgi film evreninde tasarlanacak.
+- **Kaynak envanteri:** `docs/GORSEL-URETIM-KATALOGU-2026-12-28.md`. 12 hayvan, 8 araç, bakım/çiftlik/orman/deniz/veteriner nesneleri ve sahneler belgelendi.
+- **Üretim işleri:** #2 hayvan karakterleri, #3 araçlar, #4 sahneler ve nesneler.
+- **Durum:** Konsept üretimi BAŞLADI. Bütün hayvanların/araçların profesyonel GLB dönüşümü ve oyuna entegrasyonu henüz yapılmadı; yapıldı diye bildirilmeyecek.
+- Eski `kids-oyun` deposuna ve çalışan Macera Adası `app.js` koduna dokunulmadı.
