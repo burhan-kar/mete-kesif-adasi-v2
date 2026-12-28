@@ -92,3 +92,10 @@ Alt menüden veya #kaptan ile yakından görünüm. WebGL 2 yoksa çizim göster
 - **Önemli ayrım:** Bu ilk model düşük poligonlu teknik animasyon referansıdır; kullanıcı tarafından onaylanan stüdyo kalitesindeki kürk/ışık/karakter görseline henüz ulaşmamıştır. Blender rig/texture ve gerçek tarayıcı/telefon testi gereklidir.
 - Ana oyun `app.js` ve eski `kids-oyun` deposu değişmedi.
 - Sıradaki: onaylı görselden yüksek kaliteli Meshy/Tripo veya Blender GLB üretimi, gerçek performans ve animasyon deformasyon testleri; ardından inek/kedi/tilki/tavşan ve araçlar.
+
+## 28 Aralık 2026 • Profesyonel sanat üretimi için GitHub görevleri
+- [#5](https://github.com/burhan-kar/mete-kesif-adasi-v2/issues/5): Pati, sinematik kalite referansından rigli optimize GLB geçişi ve gerçek cihaz QA.
+- [#6](https://github.com/burhan-kar/mete-kesif-adasi-v2/issues/6): 12 hayvan, tutarlı 3D stil, 4 açı, hareketler.
+- [#7](https://github.com/burhan-kar/mete-kesif-adasi-v2/issues/7): 8 araç, ayrı 3D modeller ve animasyonlar.
+- [#8](https://github.com/burhan-kar/mete-kesif-adasi-v2/issues/8): Objeler ve dünya ortamları.
+- glTF Pati mesh yüzey normal yönü düzeltildi ve animasyon klipleri varsayılan pilotta bağlandı. PBR karakter tüyü için hafif prosedürel yüzey detayı eklendi; **stil hedefindeki profesyonel kürk/modelleme hâlâ eksik**.
