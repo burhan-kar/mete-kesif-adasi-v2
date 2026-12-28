@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="tr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#a9e8ee">
+<title>Pati 3D • Mete'nin Keşif Adası</title>
+<meta name="description" content="Mete'nin Keşif Adası — özgün WebGL köpek bakım 3D oyun pilotu.">
+<style>
+:root{color-scheme:light;--ink:#42576b;--pink:#ff9ab0;--sky:#8dd9f0;--sun:#ffe39b}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:ui-rounded,'Arial Rounded MT Bold',system-ui,Arial,sans-serif;background:#c5eff1;color:var(--ink)}body{overscroll-behavior:none}button{font:inherit;touch-action:manipulation}
+.shell{max-width:1180px;margin:0 auto;padding:12px 14px 25px}.top{display:flex;align-items:center;gap:12px;padding:9px 13px;border:3px solid #fff;border-radius:25px;background:#fffaf1e8;box-shadow:0 6px 0 #aac2b85e}
+.home{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:#2a718a;font-size:14px;font-weight:800}.brand{flex:1;text-align:center;font-weight:950;color:#317e94;font-size:clamp(16px,3vw,27px);letter-spacing:.02em}.star{background:#fff0ae;border-radius:17px;padding:7px 12px;color:#876125;font-weight:900}
+.stage{position:relative;margin-top:11px;height:min(64vh,620px);min-height:330px;border:5px solid #fffefa;border-radius:36px;overflow:hidden;background:linear-gradient(#e9fbff 0%,#e3faf4 53%,#f4ddb7 53%,#e8c494 100%);box-shadow:0 9px 0 #90c2bb6b}
+#viewport{width:100%;height:100%;display:block;touch-action:none}#viewport:focus-visible,.tool:focus-visible,.help:focus-visible{outline:5px solid #3a8df8;outline-offset:-5px}
+.stage-title{position:absolute;left:13px;top:13px;display:flex;align-items:center;gap:6px;font-size:clamp(14px,2vw,19px);font-weight:900;color:#7f6b62;border:3px solid #fff;border-radius:18px;background:#fffaf0db;padding:9px 14px;pointer-events:none}
+.corner{position:absolute;right:12px;top:12px;display:flex;gap:5px}.corner button{border:3px solid #fff;background:#fff8eeef;border-radius:17px;padding:10px;cursor:pointer;font-size:17px;box-shadow:0 3px 0 #dfc2a48c}
+.note{position:absolute;bottom:15px;left:50%;transform:translateX(-50%);min-width:min(90%,430px);background:#fff8ebef;border:3px solid #fff;border-radius:20px;padding:12px;text-align:center;box-shadow:0 5px 0 #997c6a29;font-size:clamp(15px,2.1vw,21px);font-weight:800;pointer-events:none}
+.note.ok{background:#ecffe8}#fallback{position:absolute;inset:0;display:none;place-items:center;background:#fffbec;color:#537188;padding:30px;text-align:center;font-size:20px;font-weight:800;z-index:3}
+.panel{margin:11px auto 0;background:#fffaf1ed;border:4px solid #fffefa;border-radius:29px;box-shadow:0 6px 0 #90c2bb60;padding:12px 14px 16px}.instruction{text-align:center;font-size:clamp(17px,2.7vw,23px);font-weight:900;margin:0 0 11px}
+.tools{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.tool{position:relative;min-height:91px;border:4px solid #fff;border-radius:24px;box-shadow:0 6px 0 #c6b29c73;background:#b8e6f9;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:3px;font-weight:900;color:#45556c;font-size:clamp(15px,2.1vw,19px);user-select:none;-webkit-user-select:none;touch-action:none}.tool .pict{font-size:clamp(31px,5vw,46px);line-height:1.05}.tool:nth-child(2){background:#ffe2a4}.tool:nth-child(3){background:#ffd1df}.tool:nth-child(4){background:#c6b9ff}.tool[aria-pressed=true]{outline:5px solid #f8a032;transform:translateY(2px)}.tool.done:after{content:"✓";position:absolute;right:8px;top:4px;background:#51b980;border:2px solid #fff;width:26px;height:26px;border-radius:50%;color:white;display:grid;place-items:center;font-size:18px}
+.tool:disabled{filter:saturate(.65);cursor:not-allowed}.smallprint{text-align:center;margin:13px 5px 0;font-size:12px;color:#658197}
+.drag-icon{position:fixed;z-index:99;pointer-events:none;font-size:54px;filter:drop-shadow(0 5px 6px #5443);transform:translate(-50%,-50%)}
+@media(max-width:600px){.shell{padding:7px 6px 12px}.top{gap:7px;padding:7px}.home{font-size:12px}.brand{font-size:16px}.star{padding:5px;font-size:13px}.stage{border-radius:25px;height:min(53vh,480px);min-height:290px;margin-top:8px}.stage-title{font-size:13px;padding:6px 8px;top:8px;left:7px}.corner{top:8px;right:7px}.corner button{font-size:15px;padding:7px}.tools{gap:5px}.tool{min-height:76px;border-width:3px;border-radius:16px;font-size:12px}.tool .pict{font-size:30px}.panel{border-radius:19px;padding:9px 6px}.instruction{font-size:16px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
+</head><body><div class="shell">
+<header class="top"><a class="home" href="../">← Ada Haritası</a><div class="brand">🐾 Pati'nin 3D Bakım Evi</div><div class="star">⭐ <span id="score">0</span></div></header>
+<section class="stage" aria-label="Üç boyutlu oyun sahnesi">
+<canvas id="viewport" aria-label="Pati'yi 3D ortamda gör. Dokunarak sev." tabindex="0"></canvas>
+<div class="stage-title">🌈 Pati seni bekliyor!</div>
+<div class="corner"><button id="sound" type="button" aria-label="Ses aç veya kapat">🔊</button><button id="speak" type="button" aria-label="Yönergeyi sesli oku">🗣️</button></div>
+<div class="note" id="message" aria-live="polite">Bir eşya seç, sonra Pati'ye dokun!</div>
+<div id="fallback">Bu cihazda 3D görüntü açılamıyor. Oyunu ana haritadan oynayabilirsin.</div>
+</section>
+<section class="panel"><p class="instruction">🧸 Pati'ye nasıl yardım edelim?</p><div class="tools" role="group" aria-label="Bakım eşyaları">
+<button type="button" class="tool" data-tool="wash" aria-pressed="false"><span class="pict">🧽</span>Yıka</button>
+<button type="button" class="tool" data-tool="feed" aria-pressed="false"><span class="pict">🥕</span>Besle</button>
+<button type="button" class="tool" data-tool="love" aria-pressed="false"><span class="pict">💗</span>Sev</button>
+<button type="button" class="tool" data-tool="party" aria-pressed="false"><span class="pict">🎉</span>Kutla</button>
+</div></section>
+<p class="smallprint">3D teknik pilot • karakter şu anda özgün kod tabanlı modeldir; sinematik kalite için profesyonel GLB varlığı ayrıca hazırlanacak.</p></div>
+<script type="module" src="./pati.js"></script></body></html>
