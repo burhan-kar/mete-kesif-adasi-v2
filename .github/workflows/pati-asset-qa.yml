@@ -10,6 +10,7 @@ on:
       - "tools/pati-mobile-qa.mjs"
       - "tools/pati-bundle-budget.mjs"
       - "tools/pati-integrity.mjs"
+      - "tools/pati-runtime-contract.mjs"
       - "docs/licenses/PATI-SHA256.json"
       - "docs/licenses/PATI-V01-TEKNIK-VARLIK.md"
       - "package.json"
