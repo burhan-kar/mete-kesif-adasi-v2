@@ -13,6 +13,14 @@ on:
       - "tools/pati-runtime-contract.mjs"
       - "docs/licenses/PATI-SHA256.json"
       - "docs/licenses/PATI-V01-TEKNIK-VARLIK.md"
+      - "tools/safari-test.mjs"
+      - "tools/bay-test.mjs"
+      - "tools/voice-local-test.mjs"
+      - "src/games/**"
+      - "src/island/**"
+      - "src/core/**"
+      - "models/**"
+      - "voice/**"
       - "package.json"
       - ".github/workflows/pati-asset-qa.yml"
   workflow_dispatch:
@@ -44,3 +52,5 @@ jobs:
         run: npm run pati:offline -- /tmp/Pati.html && test -s /tmp/Pati.html
       - name: Verify pilot syntax
         run: node --check pilot-3d/pati.js
+      - name: Run extended island, bay and local voice regression tests
+        run: npm run test:extended
