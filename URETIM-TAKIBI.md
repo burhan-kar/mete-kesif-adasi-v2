@@ -99,3 +99,11 @@ Alt menüden veya #kaptan ile yakından görünüm. WebGL 2 yoksa çizim göster
 - [#7](https://github.com/burhan-kar/mete-kesif-adasi-v2/issues/7): 8 araç, ayrı 3D modeller ve animasyonlar.
 - [#8](https://github.com/burhan-kar/mete-kesif-adasi-v2/issues/8): Objeler ve dünya ortamları.
 - glTF Pati mesh yüzey normal yönü düzeltildi ve animasyon klipleri varsayılan pilotta bağlandı. PBR karakter tüyü için hafif prosedürel yüzey detayı eklendi; **stil hedefindeki profesyonel kürk/modelleme hâlâ eksik**.
+
+## 28 Aralık 2026 • Premium sanat paketi ve rehberlik — PROTOTİP HAZIR
+- Kullanıcının onayladığı görsel estetikle **çevrimdışı oynanabilir 2.5D premium görsel pilot** oluşturuldu: tam salon görseli üzerinde 4 bakım etkileşimi, kısa Türkçe yönlendirme, ses açma seçeneği ve yıldız kaydı. Çıktı, bu sohbetin indirilebilir `mete-premium-gorsel-pilot.zip` dosyasıdır.
+- Aynı pakette ayrı 12 hayvan, 8 araç, 6 dünya küçük boyutlu WEBP konsept kartları ve Pati dört-açı tasarım referansı bulunur. Bu ürünler görüntü önizleme/2.5D için uygundur; gerçek rigli GLB değildir.
+- JavaScript `node --check` ile sözdizimi testinden geçti. Gerçek iPhone/Android tarayıcı kalite testi ve çocuk kullanım denemesi henüz yapılmadı.
+- Canlı GitHub deposuna bu ZIP’in görsel ikili varlıkları henüz aktarılmadı; doğrulanmamış bağlantı gösterilmeyecek. GitHub'daki `docs/PROFESYONEL-3D-URETIM-PLANI-2026-12-28.md` dosyası plan/QA kapılarını kaydeder.
+- Mevcut otomatik 'Macera Adası geliştirme' görevi aynı Repo'nun bu premium görsel hedefiyle güncellendi, ilk takip koşusu 29.12.2026 10:00 Türkiye saatine planlı (mevcut zamanlama korunarak). Ödeme, hesap açma ve canlı test olmaksızın production değişikliği yasak.
+- Sıradaki kritik teknik adım: paketin yetkili biçimde `premium-pilot/` altına aktarımı ve gerçek telefon testleri; profesyonel GLB pilotu sonraki kalite kapısı.
