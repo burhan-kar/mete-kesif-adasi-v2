@@ -83,3 +83,12 @@ Alt menüden veya #kaptan ile yakından görünüm. WebGL 2 yoksa çizim göster
 - **Üretim işleri:** #2 hayvan karakterleri, #3 araçlar, #4 sahneler ve nesneler.
 - **Durum:** Konsept üretimi BAŞLADI. Bütün hayvanların/araçların profesyonel GLB dönüşümü ve oyuna entegrasyonu henüz yapılmadı; yapıldı diye bildirilmeyecek.
 - Eski `kids-oyun` deposuna ve çalışan Macera Adası `app.js` koduna dokunulmadı.
+
+## 28 Aralık 2026 • Pati animasyonlu glTF ilk varlık — KAYDEDİLDİ, KALİTE TESTİ BEKLİYOR
+- Kaynak: `assets/characters/pati/pati_v01.gltf` (özgün, glTF 2.0; yaklaşık 44 KB JSON, gömülü mesh verisi 20,540 byte).
+- **Gerçek üç boyutlu mesh modelidir**, 59 sahne düğümü, 12 PBR malzemesi ve 7 glTF animasyon klibi içerir: Idle, Blink, Happy, Wash, Feed, Pet, Celebrate.
+- `pilot-3d/pati.js` artık modeli varsayılan olarak yüklemeye çalışır; hareketler animasyon klipleriyle tetiklenir; model yükleme başarısızsa önceki prosedürel 3D Pati çalışır.
+- Statik kontrol: GitHub'daki glTF ayrıştırıldı; tüm animation channel/sampler/target indeksleri ve gömülü ikili boyutu doğrulandı. Ters mesh üçgen yönleri ve ear quaternion normalizasyonu düzeltildi.
+- **Önemli ayrım:** Bu ilk model düşük poligonlu teknik animasyon referansıdır; kullanıcı tarafından onaylanan stüdyo kalitesindeki kürk/ışık/karakter görseline henüz ulaşmamıştır. Blender rig/texture ve gerçek tarayıcı/telefon testi gereklidir.
+- Ana oyun `app.js` ve eski `kids-oyun` deposu değişmedi.
+- Sıradaki: onaylı görselden yüksek kaliteli Meshy/Tripo veya Blender GLB üretimi, gerçek performans ve animasyon deformasyon testleri; ardından inek/kedi/tilki/tavşan ve araçlar.
