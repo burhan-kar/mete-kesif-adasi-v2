@@ -8,6 +8,7 @@
 - Lisans durumu: Proje içi özgün varlık; üçüncü taraf karakter, marka veya çocuk verisi içermez
 - GLB üretimi: `npm run pati:pack`
 - QA: `npm run test:pati`
+- Bütünlük kaydı: `docs/licenses/PATI-SHA256.json` (SHA-256 ve byte boyutları)
 
 ## Doğru ürün tanımı
 

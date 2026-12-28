@@ -9,6 +9,9 @@ on:
       - "tools/validate-pati-asset.mjs"
       - "tools/pati-mobile-qa.mjs"
       - "tools/pati-bundle-budget.mjs"
+      - "tools/pati-integrity.mjs"
+      - "docs/licenses/PATI-SHA256.json"
+      - "docs/licenses/PATI-V01-TEKNIK-VARLIK.md"
       - "package.json"
       - ".github/workflows/pati-asset-qa.yml"
   workflow_dispatch:
