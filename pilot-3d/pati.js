@@ -14,7 +14,7 @@ const counts={wash:false,feed:false,love:false};
 const phrases={intro:'Bir eşya seç, sonra Pati’ye dokun!',wash:'Pati tertemiz oldu! Harikasın!',feed:'Pati çok mutlu! Afiyet olsun!',love:'Pati sevgini hissetti!',party:'Yaşasın! Pati’nin bakımı tamamlandı!',notYet:'Önce Pati’yi yıkayalım, besleyelim ve sevelim.'};
 let score=0,muted=false,selected=null,renderer=null,scene=null,camera=null,dog=null;
 let head=null,body=null,tail=null,leftEar=null,rightEar=null,eyes=[],paws=[],mixer=null,clips=[];
-let currentMode='idle',actionUntil=0,frame=0,last=performance.now(),particles=[],activeAudio=null;
+let currentMode='idle',actionUntil=0,frame=0,last=performance.now(),particles=[],activeAudio=null,nextBlink=performance.now()+2400;
 try{score=Math.min(10000,Math.max(0,Number(localStorage.getItem('mete-pati3d-stars'))||0));muted=localStorage.getItem('mete-pati3d-muted')==='yes'}catch(e){}
 scoreEl.textContent=score;soundBtn.textContent=muted?'🔇':'🔊';
 
@@ -151,13 +151,13 @@ function init(){
   const fill=new THREE.PointLight('#a5cfff',30,14);fill.position.set(4,3,5);scene.add(fill);
   addDecor();buildDog();resize();window.addEventListener('resize',resize);
   const query=new URLSearchParams(location.search);
-  if(query.has('model'))loadRealGLB(query.get('model'));
+  loadRealGLB(query.get('model')||'../assets/characters/pati/pati_v01.gltf');
   animate();
  }catch(err){console.error('3D pilot not available',err);document.getElementById('fallback').style.display='grid';setMessage('3D açılamadı. Ana oyuna dönebilirsin.')}
 }
 function loadRealGLB(path){
- // Controlled optional slot for game-ready models. No binary is bundled yet.
- if(!path||!path.toLowerCase().endsWith('.glb')||path.includes('://')||path.startsWith('/'))return;
+ // Controlled local model slot: glTF / GLB only, no remote URLs.
+ if(!path||!/\.(gltf|glb)$/i.test(path)||path.includes('://')||path.startsWith('/')||path.includes('..')&&!path.startsWith('../assets/characters/'))return;
  const loader=new GLTFLoader();
  loader.load(path,({scene:root,animations})=>{
   if(dog)scene.remove(dog);
@@ -172,7 +172,13 @@ function loadRealGLB(path){
   clips=animations||[];mixer=clips.length?new THREE.AnimationMixer(root):null;
   const idle=THREE.AnimationClip.findByName(clips,'Idle');
   if(idle&&mixer)mixer.clipAction(idle).play();
-  setMessage('Yeni 3D Pati modeli yüklendi!',true);
+  if(mixer)mixer.addEventListener('finished',event=>{
+   const name=event.action.getClip().name;
+   if(name==='Blink')return;
+   const idleClip=THREE.AnimationClip.findByName(clips,'Idle');
+   if(idleClip)mixer.clipAction(idleClip).reset().setLoop(THREE.LoopRepeat,Infinity).play();
+  });
+  setMessage('Animasyonlu 3D Pati modeli hazır! Bir eşya seç.',true);
  },undefined,()=>{setMessage('3D model yüklenemedi; teknik pilot kullanılıyor.')});
 }
 function triggerAnimation(name){
@@ -246,7 +252,14 @@ function animate(now=performance.now()){
  const dt=Math.min(.045,(now-last)/1000||.016);last=now;frame++;
  if(!renderer)return;
  const t=now*.001;
- if(mixer)mixer.update(dt);
+ if(mixer){
+  mixer.update(dt);
+  if(now>nextBlink){
+   nextBlink=now+2900+Math.random()*1700;
+   const clip=THREE.AnimationClip.findByName(clips,'Blink');
+   if(clip){const blink=mixer.clipAction(clip);blink.reset().setLoop(THREE.LoopOnce,1);blink.clampWhenFinished=false;blink.play()}
+  }
+ }
  if(dog&&!mixer&&head&&body){
   const hi=currentMode,active=now<actionUntil;
   const amp=reduced?.4:1;
