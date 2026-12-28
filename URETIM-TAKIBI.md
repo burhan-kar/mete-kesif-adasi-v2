@@ -107,3 +107,8 @@ Alt menüden veya #kaptan ile yakından görünüm. WebGL 2 yoksa çizim göster
 - Canlı GitHub deposuna bu ZIP’in görsel ikili varlıkları henüz aktarılmadı; doğrulanmamış bağlantı gösterilmeyecek. GitHub'daki `docs/PROFESYONEL-3D-URETIM-PLANI-2026-12-28.md` dosyası plan/QA kapılarını kaydeder.
 - Mevcut otomatik 'Macera Adası geliştirme' görevi aynı Repo'nun bu premium görsel hedefiyle güncellendi, ilk takip koşusu 29.12.2026 10:00 Türkiye saatine planlı (mevcut zamanlama korunarak). Ödeme, hesap açma ve canlı test olmaksızın production değişikliği yasak.
 - Sıradaki kritik teknik adım: paketin yetkili biçimde `premium-pilot/` altına aktarımı ve gerçek telefon testleri; profesyonel GLB pilotu sonraki kalite kapısı.
+
+## 28 Aralık 2026 • Pati GLB bakım denemesi
+- Pati v01 ortak küre geometrisine 551 UV koordinatı eklendi. Alın, göz ve tasma yerleşimi düzeltildi. 41.856 baytlık v02 GLB, 49 parçalı eklemli model ve 7 klip içeriyor. İskeletle deforme edilen deri veya tek tek kürk telleri yok. Yüzey dokusu oyun açılırken oluşturulur.
+- Yıka, Besle ve Sev adımlarında hareketli sünger, havuç ve kalp gösteriliyor. Animasyonlar dinlenme pozuna yumuşak geçiyor. Seslendirmede yerel Türkçe ses kullanılıyor.
+- node tools/pati-glb.mjs, node tools/pati-test.mjs ve node tools/pati-offline.mjs Pati.html çalıştırıldı. Three.js ile 420 karakter ve 270 eşya karesi kontrol edildi. Blender 5.3.1 ile model önizlendi. Tarayıcı ve gerçek cihaz testi bekliyor. Canlı sürüm korunuyor.
