@@ -7,6 +7,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { mergeVertices } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { loadPofi, facePofi } from './pofi3d.js';
+import { addBayLights, addIslandLights, configureIslandRenderer, visualProfile } from './lighting.js';
 
 const C = {
   sand: '#FFD89C', sandPad: '#FFE9C4', grass: '#7CCB5E', grass2: '#5FB552', sea: '#1D9CAE', shallow: '#62D9D2',
@@ -424,9 +425,7 @@ const LANDMARKS = {
 // ---------- Ana fonksiyon ----------
 export function createIsland({ canvas, badgeLayer, zones, onSelect, onTreehouse, onPofi, onCaptain }) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
-  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
-  renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  const profile = configureIslandRenderer(renderer, visualProfile());
 
   const scene = new THREE.Scene();
   // gökyüzü gradyanı
@@ -446,14 +445,7 @@ export function createIsland({ canvas, badgeLayer, zones, onSelect, onTreehouse,
 
   const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 400);
 
-  scene.add(new THREE.HemisphereLight('#D6F4FF', '#FFD9A8', 1.35));
-  const sun = new THREE.DirectionalLight('#FFF1D6', 2.1);
-  sun.position.set(14, 22, 10);
-  sun.castShadow = true;
-  sun.shadow.mapSize.set(1536, 1536);
-  Object.assign(sun.shadow.camera, { left: -25, right: 25, top: 25, bottom: -25, near: 1, far: 90 });
-  sun.shadow.bias = -0.0015;
-  scene.add(sun);
+  addIslandLights(scene, profile);
 
   const sunDisk = new THREE.Mesh(new THREE.CircleGeometry(6, 28), new THREE.MeshBasicMaterial({ color: '#FFE38A', fog: false }));
   sunDisk.position.set(70, 48, -120);
@@ -562,9 +554,7 @@ export function createIsland({ canvas, badgeLayer, zones, onSelect, onTreehouse,
   seaGeo.setAttribute('color',new THREE.Float32BufferAttribute(depth,3));
   const sea=mesh(seaGeo,0xffffff,{vertexColors:true});
   sea.rotation.x=-Math.PI/2;bay.add(sea);
-  const light=new THREE.DirectionalLight(0xffefd7,2.3);
-  light.position.set(4,6,5);
-  bay.add(light,new THREE.HemisphereLight(0xffffff,0xe4ceff,2));
+  addBayLights(bay);
   const updateHarbor=harbor(bay), surf=seaSounds();
   const launch=launchBoat(), friend=captain(true);
   friend.body.position.set(-.72,.54,.18);

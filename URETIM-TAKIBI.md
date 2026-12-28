@@ -65,3 +65,10 @@ Alt menüden veya #kaptan ile yakından görünüm. WebGL 2 yoksa çizim göster
 - Oyunların ilk turuna ve hatalı seçimlere yönlendirici işaretler eklendi. Mobil kontroller ve yatay ekran yerleşimi yenilendi.
 - node tools/bay-test.mjs ile 300 poz, node tools/safari-test.mjs ile 600 görev ve 10 tam tur, node tools/voice-local-test.mjs ile 276 klip kontrolü geçti. Blender model önizlemesi sonrası kamera uzaklığı ve kanat kontrastı düzeltildi.
 - Sonraki hedefler mobil tarayıcıda performans, sahne ışık ve malzeme kalitesi, ses dengesi, okuma gerektirmeyen görevlerin genişletilmesi. Gerçek cihaz ve tarayıcı testi bekliyor.
+
+## 28 Aralık 2026 • Işık ve çevre kalite turu • Testte
+- Karakter animasyonu kapısı kod düzeyinde doğrulandı: 12 GLB içinde 36 klip, Kaptan için 300 poz ve hareket sonu bekleme dönüşü testleri geçiyor. Gerçek cihaz kapısı ayrıca açık kalır.
+- Ada ve Köpük Koyu için sıcak ana ışık, soğuk dolgu ve yumuşak kenar ışığı tek bir modülde toplandı. ACES ton eşleme ve sRGB çıkış kullanılır; ağdan HDR/varlık indirilmez.
+- Yaklaşık cihaz gücüne göre iki görsel profil eklendi. Ekonomik profilde piksel oranı 1,5 ve gölge haritası 1024 ile sınırlandırılır; güçlü profilde 2 ve 2048 kullanılır.
+- Grafik, yazılım, pedagoji, oyun tasarımı, mobil ve içerik kontrolleri; okunabilir siluet, sabit/yanıp sönmeyen ışık, ücretsiz yerel varlık, mobil bütçe ve Türkçe kayıt ölçütleriyle uygulandı.
+- `node tools/lighting-test.mjs` iki profil, yedi ışık ve 240 çevre pozunu doğrular. Derleme ve mevcut regresyon testleri ayrıca çalıştırılmalıdır. Gerçek Android/iPhone görsel testi beklediği için aşama `TESTTE`dir; `main`e alınmamıştır.
