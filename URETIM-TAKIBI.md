@@ -65,3 +65,13 @@ Alt menüden veya #kaptan ile yakından görünüm. WebGL 2 yoksa çizim göster
 - Oyunların ilk turuna ve hatalı seçimlere yönlendirici işaretler eklendi. Mobil kontroller ve yatay ekran yerleşimi yenilendi.
 - node tools/bay-test.mjs ile 300 poz, node tools/safari-test.mjs ile 600 görev ve 10 tam tur, node tools/voice-local-test.mjs ile 276 klip kontrolü geçti. Blender model önizlemesi sonrası kamera uzaklığı ve kanat kontrastı düzeltildi.
 - Sonraki hedefler mobil tarayıcıda performans, sahne ışık ve malzeme kalitesi, ses dengesi, okuma gerektirmeyen görevlerin genişletilmesi. Gerçek cihaz ve tarayıcı testi bekliyor.
+
+
+## 28 Aralık 2026 • Pati gerçek WebGL 3D teknik pilotu — TESTTE
+- Bağımsız `pilot-3d/index.html` ve `pilot-3d/pati.js` oluşturuldu. Ana Macera Adası sayfası ve `app.js` korunmuştur.
+- WebGL/Three.js r187 ile **geometrik üç boyutlu Pati prototipi**: gölge, ışık, kuyruk, kulak, göz kırpma, baş hareketi ve 4 tepki. Bu bir profesyonel tekstürlü/rigli GLB model **DEĞİLDİR**.
+- Yıka, besle, sev ve kutla görevleri, dokunmatik/düğme/sürükle-bırak denemeleri; yıldız ve ses tercihinin cihazda saklanması.
+- Harici GLB model yükleme yuvası ve animasyon klip adları hazır; GLB varlığı henüz üretilmedi.
+- Statik JavaScript sözdizimi kontrolü geçti, GitHub commit'leri doğrulandı. Site açılış testi, telefon performansı ve ses telaffuzu henüz doğrulanmadı.
+- Test planı: `pilot-3d/TEST-VE-KAYIT.md`.
+- Sonraki gerçek üretim: 4 açı özgün Pati konsepti -> indirilebilir GLB -> Blender rig/animasyon -> Three.js animasyonlu GLB doğrulaması.
