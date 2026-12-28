@@ -108,9 +108,10 @@ Alt menüden veya #kaptan ile yakından görünüm. WebGL 2 yoksa çizim göster
 - Mevcut otomatik 'Macera Adası geliştirme' görevi aynı Repo'nun bu premium görsel hedefiyle güncellendi, ilk takip koşusu 29.12.2026 10:00 Türkiye saatine planlı (mevcut zamanlama korunarak). Ödeme, hesap açma ve canlı test olmaksızın production değişikliği yasak.
 - Sıradaki kritik teknik adım: paketin yetkili biçimde `premium-pilot/` altına aktarımı ve gerçek telefon testleri; profesyonel GLB pilotu sonraki kalite kapısı.
 
-## 28 Aralık 2026 • Pati ikili GLB ve tekrarlanabilir QA • TESTTE
-- Güncel 7 klipli `pati_v01.gltf`, dış ağ veya ücretli araç kullanmadan tek dosyalı gerçek `pati_v01.glb` varlığına paketlendi. Pilot önce GLB'yi, yüklenemezse kaynak glTF'yi dener.
-- Ücretsiz ve bağımlılıksız QA; GLB başlığı/parçaları, tampon sınırları, 12 PBR malzeme, 59 düğüm, 12 mesh, yedi klip, artan zaman anahtarları ve normalize quaternionları denetler. GLB 128 KB mobil teknik bütçesinin altında olmalıdır.
-- Kaynak ve lisans kaydı `docs/licenses/PATI-V01-TEKNIK-VARLIK.md` dosyasına eklendi; GitHub Actions denetimi tekrarlanabilir paket ile commit edilen GLB'nin byte-byte aynı olmasını şart koşar.
-- Altı uzman kapısı: özgün 3D/PBR yapı ve yazılım QA PASS; yedi hareket kanalı PASS; cezasız bakım akışı korunuyor; yeni ses/veri toplama yok; mobil boyut bütçesi PASS. **Profesyonel sanat ve rig kapısı AÇIK:** mevcut model skinsiz parça animasyonlu teknik prototiptir, onaylı stüdyo Pati kalitesine ulaştığı iddia edilmez.
-- Sonraki adım: Blender veya lisanslı/yetkili üretim yolu ile düzgün topoloji/UV, kısa peluş kürk, göz-kulak-kuyruk iskeleti ve yumuşak deformasyon; ardından iPhone/Android gerçek render ve FPS testi.
+## 28 Aralık 2026 • Pati ikili GLB, bakım araçları ve tekrarlanabilir QA • TESTTE
+- Güncel 7 klipli `pati_v01.gltf`, dış ağ veya ücretli araç kullanmadan tek dosyalı gerçek `pati_v01.glb` varlığına paketlendi. Ücretsiz QA; GLB parçaları, tampon sınırları, 12 PBR malzeme, 59 düğüm, 12 mesh, artan zaman anahtarları ve normalize quaternionları denetler.
+- İkinci teknik turda ortak küre geometrisine 551 UV koordinatı eklendi; alın, göz ve tasma yerleşimi düzeltildi. 41.856 baytlık `pati_v02.glb`, 49 parçalı eklemli model ve yedi klip içerir. Pilot sırasıyla v02 GLB, v01 GLB ve kaynak glTF yedeklerini kullanır.
+- Yıka, Besle ve Sev adımlarında hareketli sünger, havuç ve kalp gösterilir; bakım animasyonları dinlenme pozuna yumuşak geçer. Ses yalnız cihazdaki yerel Türkçe sesi kullanır; ağ, hesap, çocuk verisi veya ücretli varlık yoktur.
+- `tools/pati-test.mjs` ile 420 karakter pozu ve 270 eşya karesi; `tools/validate-pati-asset.mjs` ile GLB/PBR/animasyon yapısı doğrulandı. Blender 5.3.1 önizlemesi yapıldı. GitHub Actions yeniden üretim ve byte-byte eşleşmeyi zorunlu tutar.
+- Altı uzman kapısı: özgün 3D/PBR yapı, animasyon kanalları, cezasız bakım akışı, yerel ses ve mobil dosya bütçesi PASS. **Profesyonel sanat ve rig kapısı AÇIK:** modellerde skin tabanlı yumuşak deformasyon veya tek tek kürk telleri yoktur; onaylı stüdyo Pati kalitesine ulaşıldığı iddia edilmez.
+- Sonraki adım: Blender veya lisanslı/yetkili üretim yolu ile düzgün topoloji/UV, kısa peluş kürk, göz-kulak-kuyruk iskeleti ve yumuşak ağırlıklar; ardından iPhone/Android gerçek render ve FPS testi.

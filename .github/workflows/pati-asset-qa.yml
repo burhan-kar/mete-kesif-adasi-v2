@@ -22,11 +22,18 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Rebuild deterministic binary GLB
-        run: node tools/pack-pati-glb.mjs assets/characters/pati/pati_v01.gltf /tmp/pati_v01.glb
-      - name: Verify committed GLB is reproducible
-        run: cmp /tmp/pati_v01.glb assets/characters/pati/pati_v01.glb
-      - name: Verify buffers, PBR materials and seven clips
-        run: node tools/validate-pati-asset.mjs
+          cache: npm
+      - name: Install locked open-source dependencies
+        run: npm ci
+      - name: Preserve committed binary GLBs
+        run: cp assets/characters/pati/pati_v01.glb /tmp/pati_v01.glb && cp assets/characters/pati/pati_v02.glb /tmp/pati_v02.glb
+      - name: Rebuild deterministic binary GLBs
+        run: npm run pati:pack
+      - name: Verify committed GLBs are reproducible
+        run: cmp /tmp/pati_v01.glb assets/characters/pati/pati_v01.glb && cmp /tmp/pati_v02.glb assets/characters/pati/pati_v02.glb
+      - name: Verify buffers, PBR materials, seven clips and care props
+        run: npm run test:pati
+      - name: Build the no-network care pilot
+        run: npm run pati:offline -- /tmp/Pati.html && test -s /tmp/Pati.html
       - name: Verify pilot syntax
         run: node --check pilot-3d/pati.js
