@@ -125,3 +125,4 @@ Alt menüden veya #kaptan ile yakından görünüm. WebGL 2 yoksa çizim göster
 - Son doğrulanmış PR başı `07b46a8` için GLB, mobil paket, bütünlük, bakım animasyon sözleşmesi ve genişletilmiş ada/ses regresyonları PASS; GitHub Actions #52402553171 başarılı.
 - Profesyonel skin rig/kürk deformasyonu ve gerçek iPhone/Android ölçümü bu bulut ortamında yetkili Blender/cihaz erişimi olmadığı için üretilmedi. Teknik prototip final sanat varlığı olarak işaretlenmedi; sonraki adım yetkili modelleme ve gerçek cihaz QA erişimi sağlandığında açılacak.
 - 29 Aralık 03:53 kontrolü: `main` hâlâ `baeee1e` ve PR #9 başı `dbd2236`; dal `main`den 10 commit ileride, geride değil. Yeni açık issue veya CI başarısızlığı yok; bu nedenle yeni test edilmemiş GLB eklenmedi.
+- 29 Aralık 04:47 kontrolü: `main` değişmedi; PR #9 başı `06449d1`, dal `main`den 11 commit ileride. Açık P0/P1 issue’lar ve profesyonel rig/gerçek cihaz engeli aynı; yeni varlık üretilmedi.
