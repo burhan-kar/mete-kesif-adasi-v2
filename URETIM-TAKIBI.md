@@ -126,3 +126,4 @@ Alt menüden veya #kaptan ile yakından görünüm. WebGL 2 yoksa çizim göster
 - Profesyonel skin rig/kürk deformasyonu ve gerçek iPhone/Android ölçümü bu bulut ortamında yetkili Blender/cihaz erişimi olmadığı için üretilmedi. Teknik prototip final sanat varlığı olarak işaretlenmedi; sonraki adım yetkili modelleme ve gerçek cihaz QA erişimi sağlandığında açılacak.
 - 29 Aralık 03:53 kontrolü: `main` hâlâ `baeee1e` ve PR #9 başı `dbd2236`; dal `main`den 10 commit ileride, geride değil. Yeni açık issue veya CI başarısızlığı yok; bu nedenle yeni test edilmemiş GLB eklenmedi.
 - 29 Aralık 04:47 kontrolü: `main` değişmedi; PR #9 başı `06449d1`, dal `main`den 11 commit ileride. Açık P0/P1 issue’lar ve profesyonel rig/gerçek cihaz engeli aynı; yeni varlık üretilmedi.
+- 29 Aralık 05:54 kontrolü: `main` yine `baeee1e`; PR #9 başı `69da137`, dal 12 commit ileride ve geride değil. Açık issue seti değişmedi; yetkili modelleme/gerçek cihaz erişimi olmadan yeni varlık eklenmedi.
