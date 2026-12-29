@@ -124,3 +124,4 @@ Alt menüden veya #kaptan ile yakından görünüm. WebGL 2 yoksa çizim göster
 ## 29 Aralık 2026 • Doğrulama özeti • BLOKE (üretim aracı/cihaz erişimi)
 - Son doğrulanmış PR başı `07b46a8` için GLB, mobil paket, bütünlük, bakım animasyon sözleşmesi ve genişletilmiş ada/ses regresyonları PASS; GitHub Actions #52402553171 başarılı.
 - Profesyonel skin rig/kürk deformasyonu ve gerçek iPhone/Android ölçümü bu bulut ortamında yetkili Blender/cihaz erişimi olmadığı için üretilmedi. Teknik prototip final sanat varlığı olarak işaretlenmedi; sonraki adım yetkili modelleme ve gerçek cihaz QA erişimi sağlandığında açılacak.
+- 29 Aralık 03:53 kontrolü: `main` hâlâ `baeee1e` ve PR #9 başı `dbd2236`; dal `main`den 10 commit ileride, geride değil. Yeni açık issue veya CI başarısızlığı yok; bu nedenle yeni test edilmemiş GLB eklenmedi.
