@@ -107,3 +107,23 @@ Alt menüden veya #kaptan ile yakından görünüm. WebGL 2 yoksa çizim göster
 - Canlı GitHub deposuna bu ZIP’in görsel ikili varlıkları henüz aktarılmadı; doğrulanmamış bağlantı gösterilmeyecek. GitHub'daki `docs/PROFESYONEL-3D-URETIM-PLANI-2026-12-28.md` dosyası plan/QA kapılarını kaydeder.
 - Mevcut otomatik 'Macera Adası geliştirme' görevi aynı Repo'nun bu premium görsel hedefiyle güncellendi, ilk takip koşusu 29.12.2026 10:00 Türkiye saatine planlı (mevcut zamanlama korunarak). Ödeme, hesap açma ve canlı test olmaksızın production değişikliği yasak.
 - Sıradaki kritik teknik adım: paketin yetkili biçimde `premium-pilot/` altına aktarımı ve gerçek telefon testleri; profesyonel GLB pilotu sonraki kalite kapısı.
+
+## 28 Aralık 2026 • Pati ikili GLB, bakım araçları ve tekrarlanabilir QA • TESTTE
+- Güncel 7 klipli `pati_v01.gltf`, dış ağ veya ücretli araç kullanmadan tek dosyalı gerçek `pati_v01.glb` varlığına paketlendi. Ücretsiz QA; GLB parçaları, tampon sınırları, 12 PBR malzeme, 59 düğüm, 12 mesh, artan zaman anahtarları ve normalize quaternionları denetler.
+- İkinci teknik turda ortak küre geometrisine 551 UV koordinatı eklendi; alın, göz ve tasma yerleşimi düzeltildi. 41.856 baytlık `pati_v02.glb`, 49 parçalı eklemli model ve yedi klip içerir. Pilot sırasıyla v02 GLB, v01 GLB ve kaynak glTF yedeklerini kullanır.
+- Yıka, Besle ve Sev adımlarında hareketli sünger, havuç ve kalp gösterilir; bakım animasyonları dinlenme pozuna yumuşak geçer. Ses yalnız cihazdaki yerel Türkçe sesi kullanır; ağ, hesap, çocuk verisi veya ücretli varlık yoktur.
+- `tools/pati-test.mjs` ile 420 karakter pozu ve 270 eşya karesi; `tools/validate-pati-asset.mjs` ile GLB/PBR/animasyon yapısı doğrulandı. Blender 5.3.1 önizlemesi yapıldı. GitHub Actions yeniden üretim ve byte-byte eşleşmeyi zorunlu tutar.
+- Altı uzman kapısı: özgün 3D/PBR yapı, animasyon kanalları, cezasız bakım akışı, yerel ses ve mobil dosya bütçesi PASS. **Profesyonel sanat ve rig kapısı AÇIK:** modellerde skin tabanlı yumuşak deformasyon veya tek tek kürk telleri yoktur; onaylı stüdyo Pati kalitesine ulaşıldığı iddia edilmez.
+- Bu turda `tools/pati-mobile-qa.mjs` eklendi ve `npm run test:pati` içine bağlandı: viewport/safe-area, azaltılmış hareket, 68px bakım ve 48px köşe dokunma hedefleri, klavye yolu, canlı yönerge etiketi, izleme kodu yokluğu ve çalışma zamanı harici ağ çağrısı yokluğu statik olarak PASS. Bu, gerçek iPhone/Android FPS veya görsel testi yerine geçmez.
+- Aynı QA zincirine `tools/pati-bundle-budget.mjs` eklendi: v02 GLB `128 KiB`, ağsız gömülü pilot HTML `900 KiB` bütçeleri ve CDN yokluğu deterministik olarak kontrol ediliyor. Bu bir gerçek cihaz bellek/FPS ölçümü değildir; yalnızca paket regresyon kapısıdır.
+- Telif/provenance ve ikili bütünlük için `docs/licenses/PATI-SHA256.json` ile v01/v02 byte boyutu ve SHA-256 manifesti eklendi; `tools/pati-integrity.mjs` bunu `npm run test:pati` içinde doğruluyor.
+- Bakım salonu eylem sözleşmesi `tools/pati-runtime-contract.mjs` ile sabitlendi: Yıka→Wash, Besle→Feed, Sev→Pet, Kutla→Celebrate; düğme, klavye ve `aria-pressed` bağlantıları regresyonda yakalanıyor.
+- Mevcut ada kapsamını korumak için `npm run test:extended` eklendi ve CI'a bağlandı: safari görevleri, koy/bay tekne pozları ve yerel Türkçe/İngilizce ses fallback-mute akışı birlikte doğrulanıyor. Bu testler gerçek Safari/Android cihaz ölçümü değildir.
+- Sonraki adım: Blender veya lisanslı/yetkili üretim yolu ile düzgün topoloji/UV, kısa peluş kürk, göz-kulak-kuyruk iskeleti ve yumuşak ağırlıklar; ardından iPhone/Android gerçek render ve FPS testi.
+
+## 29 Aralık 2026 • Doğrulama özeti • BLOKE (üretim aracı/cihaz erişimi)
+- Son doğrulanmış PR başı `07b46a8` için GLB, mobil paket, bütünlük, bakım animasyon sözleşmesi ve genişletilmiş ada/ses regresyonları PASS; GitHub Actions #52402553171 başarılı.
+- Profesyonel skin rig/kürk deformasyonu ve gerçek iPhone/Android ölçümü bu bulut ortamında yetkili Blender/cihaz erişimi olmadığı için üretilmedi. Teknik prototip final sanat varlığı olarak işaretlenmedi; sonraki adım yetkili modelleme ve gerçek cihaz QA erişimi sağlandığında açılacak.
+- 29 Aralık 03:53 kontrolü: `main` hâlâ `baeee1e` ve PR #9 başı `dbd2236`; dal `main`den 10 commit ileride, geride değil. Yeni açık issue veya CI başarısızlığı yok; bu nedenle yeni test edilmemiş GLB eklenmedi.
+- 29 Aralık 04:47 kontrolü: `main` değişmedi; PR #9 başı `06449d1`, dal `main`den 11 commit ileride. Açık P0/P1 issue’lar ve profesyonel rig/gerçek cihaz engeli aynı; yeni varlık üretilmedi.
+- 29 Aralık 05:54 kontrolü: `main` yine `baeee1e`; PR #9 başı `69da137`, dal 12 commit ileride ve geride değil. Açık issue seti değişmedi; yetkili modelleme/gerçek cihaz erişimi olmadan yeni varlık eklenmedi.
