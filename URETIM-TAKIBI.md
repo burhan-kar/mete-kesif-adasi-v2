@@ -132,3 +132,5 @@ Alt menüden veya #kaptan ile yakından görünüm. WebGL 2 yoksa çizim göster
 - 7928737 üzerinden ayrı dal. Özgün v02 modelindeki iç ve dış kulaklara ağırlıklı kemik bağları eklendi. Göz kırpma dışında altı klipte kulak ucu esniyor. Gövde ve kürk için tam iskelet çalışması sürüyor.
 - npm run pati:pack, npm run test:pati ve npm run test:extended geçti. Three.js ile 2204 noktanın dinlenme pozu önceki sürümle karşılaştırıldı. Blender model önizlemesi alındı. GLB 102952 bayt, çevrimdışı HTML 835335 bayt.
 - Gerçek cihaz FPS ve dokunma testi henüz yok. Canlıya alınmadı.
+
+- 1 Ocak 2027 doğrulaması: PR #10 taslak olarak açıldı; GitHub Actions #53134525153 tüm GLB yeniden üretim, v03 kulak/skin regresyonu, ağsız pilot ve genişletilmiş ada/ses testlerini başarıyla tamamladı. PR #9’dan ayrı tutuluyor; kuyruk/gövde ve gerçek cihaz QA açık.
