@@ -12,10 +12,10 @@ for (const [tool, clip] of Object.entries({ wash: 'Wash', feed: 'Feed', love: 'P
 }
 assert.match(props, /['"]party['"]/, 'Kutla bakım objesi eksik');
 assert.match(html, /data-tool="party"/, 'Kutla düğmesi eksik');
-assert.match(pilot, /triggerAnimation\\('Celebrate'\\)/, 'Kutla -> Celebrate geçişi eksik');
-assert.match(pilot, /props\\.play\\(k\\)/, 'Bakım aracı oynatma çağrısı eksik');
+assert.match(pilot, /triggerAnimation\('Celebrate'\)/, 'Kutla -> Celebrate geçişi eksik');
+assert.match(pilot, /props\.play\(k\)/, 'Bakım aracı oynatma çağrısı eksik');
 assert.match(pilot, /aria-pressed/, 'Seçim durumu erişilebilir etikete bağlanmamış');
-assert.match(pilot, /addEventListener\\('keydown'/, 'Klavye eylemi eksik');
+assert.ok(pilot.includes("addEventListener('keydown'"), 'Klavye eylemi eksik');
 
 console.log('PASS pati-runtime-contract', JSON.stringify({
   actions: { wash: 'Wash', feed: 'Feed', love: 'Pet', party: 'Celebrate' },
