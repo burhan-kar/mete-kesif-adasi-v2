@@ -31,4 +31,4 @@ for(const k of ['wash','feed','love']){
  }
  assert(!group.visible);
 }
-console.log('Three care objects, 270 frames OK');
+console.log('Four care objects, 360 frames OK');

@@ -5,7 +5,7 @@ const pilot = readFileSync('pilot-3d/pati.js', 'utf8');
 const props = readFileSync('pilot-3d/careProps.js', 'utf8');
 const html = readFileSync('pilot-3d/index.html', 'utf8');
 
-for (const [tool, clip] of Object.entries({ wash: 'Wash', feed: 'Feed', love: 'Pet' })) {
+for (const [tool, clip] of Object.entries({ wash: 'Wash', feed: 'Feed', love: 'Pet', party: 'Celebrate' })) {
   assert.match(pilot, new RegExp(`${tool}:['"]${clip}['"]`), `${tool} -> ${clip} eşlemesi eksik`);
   assert.match(props, new RegExp(`['"]${tool}['"]`), `${tool} bakım aracı eksik`);
   assert.match(html, new RegExp(`data-tool="${tool}"`), `${tool} düğmesi eksik`);

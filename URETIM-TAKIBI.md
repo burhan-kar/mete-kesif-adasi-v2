@@ -140,3 +140,5 @@ Alt menüden veya #kaptan ile yakından görünüm. WebGL 2 yoksa çizim göster
 - Performans HUD regresyonu düzeltildi ve tekrar doğrulandı: PR #10 başı `b22c1e4`, GitHub Actions #53140630336 başarılı. `?perf=1` yalnız yerel FPS/ms gösterir; ağ/telemetri yoktur.
 
 - 1 Ocak 2027 • Kuyruk/gövde regresyon sözleşmesi: `tools/pati-tail-body-test.mjs` artık v03’te BodyRig/TailRig varlığını ve ilgili kliplerde canlı scale/rotation kanalını CI’da denetliyor. Bu node deformasyonu için ilerleme kapısıdır; skin tabanlı kuyruk/gövde ağırlıkları hâlâ sonraki üretim işidir.
+
+- 1 Ocak 2027 • Kutla etkileşimi düzeltildi: bakım prop katmanına üç 3D yıldız eklendi; `tools/pati-test.mjs` artık wash/feed/love/party dört objeyi ve 360 kareyi denetliyor. Kutla, yalnızca ses/animasyon değil görünür bir bakım salonu objesi de üretir.

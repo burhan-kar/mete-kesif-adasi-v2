@@ -5,7 +5,7 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 export function careProps(scene) {
   const shapes = new Map(), sphere = new T.SphereGeometry(1,16,10);
   const materials = new Map();
-  for (const key of ['wash','feed','love']) {
+  for (const key of ['wash','feed','love','party']) {
     const group = new T.Group();
     group.name = 'care-' + key;
     group.visible = false;
@@ -56,6 +56,10 @@ export function careProps(scene) {
     depth:.08,bevelSegments:4,bevelThickness:.069,bevelSize:.035,curveSegments:12
   }),0xff3a70,0,0,-.04);
   oval('love',0xffdae7,-.18,.17,.11,.07,.029,.01).rotation.z=.52;
+  for(const [x,y,z] of [[-.28,.18,.05],[.28,.18,.05],[0,.42,.05]]) {
+    const star=new T.Mesh(new T.IcosahedronGeometry(.14,0),materials.get(0xffdc6e) || new T.MeshStandardMaterial({color:0xffdc6e,roughness:.35}));
+    star.position.set(x,y,z);shapes.get('party').add(star);
+  }
 
   const reduced = globalThis.matchMedia?.('(prefers-reduced-motion: reduce)');
   let active=null, key='', elapsed=0;
