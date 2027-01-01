@@ -21,6 +21,46 @@
 .drag-icon{position:fixed;z-index:99;pointer-events:none;font-size:54px;filter:drop-shadow(0 5px 6px #5443);transform:translate(-50%,-50%)}
 @media(max-width:600px){.shell{padding:7px 6px 12px}.top{gap:7px;padding:7px}.home{font-size:12px}.brand{font-size:16px}.star{padding:5px;font-size:13px}.stage{border-radius:25px;height:min(53vh,480px);min-height:290px;margin-top:8px}.stage-title{font-size:13px;padding:6px 8px;top:8px;left:7px}.corner{top:8px;right:7px}.corner button{font-size:15px;padding:7px}.tools{gap:5px}.tool{min-height:76px;border-width:3px;border-radius:16px;font-size:12px}.tool .pict{font-size:30px}.panel{border-radius:19px;padding:9px 6px}.instruction{font-size:16px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+@media (max-width: 820px), (max-height: 680px) {
+  .shell {
+    display: grid; grid-template-columns: minmax(0,1fr);
+    grid-template-rows: auto minmax(190px,1fr) auto auto;
+    height: 100vh; height: 100dvh; gap: 8px;
+    padding: calc(6px + env(safe-area-inset-top,0px)) calc(7px + env(safe-area-inset-right,0px))
+             calc(10px + env(safe-area-inset-bottom,0px)) calc(7px + env(safe-area-inset-left,0px));
+  }
+  .top { gap: 6px; padding: 0 8px; border-radius: 19px }
+  .brand { font-size: clamp(14px,3.9vw,21px); line-height: 1.1; text-wrap: balance }
+  .home { min-height: 44px; white-space: nowrap; font-size: 12px }
+  .star { white-space: nowrap; font-size: 14px; padding: 5px 7px }
+  .stage { height: auto; min-height: 0; margin: 0; border-width: 3px; border-radius: 22px }
+  #viewport { position: absolute; inset: 0 }
+  .corner { top: 5px; right: 5px; gap: 6px }
+  .corner button { min-width: 48px; min-height: 48px; font-size: 18px; padding: 4px }
+  .stage-title { top: 6px; left: 6px; max-width: calc(100% - 120px); font-size: 13px; padding: 6px }
+  .note { bottom: 8px; width: min(95%,460px); min-width: 0; font-size: 14px; padding: 6px; line-height: 1.2 }
+  .panel { margin: 0; padding: 7px 6px 10px; border-width: 3px; border-radius: 20px }
+  .instruction { font-size: 15px; margin-bottom: 7px }
+  .tools { gap: 8px; grid-template-columns: repeat(4,minmax(0,1fr)) }
+  .tool { min-height: 68px; padding: 4px 1px; border-radius: 16px; border-width: 3px; font-size: 14px }
+  .tool .pict { font-size: 28px }
+  .tool.done:after { width: 19px; height: 19px; top: -5px; right: -4px; font-size: 13px }
+  .tool[aria-pressed=true] { outline-width: 3px }
+  .smallprint { font-size: 11px; margin: 3px 0 0; line-height: 1.25 }
+}
+@media (max-height: 540px) {
+  .shell { gap: 5px; grid-template-rows: auto minmax(144px,1fr) auto }
+  .top { border-width: 2px }
+  .stage-title, .instruction, .smallprint { display: none }
+  .panel { padding: 3px 5px 6px; border-width: 2px }
+  .tool { flex-direction: row; min-height: 48px; gap: 5px; font-size: 14px }
+  .tool .pict { font-size: 23px }
+  .note { bottom: 4px; padding: 3px 8px; border-width: 2px; font-size: 13px }
+}
+@media (max-width: 380px) and (max-height: 540px) {
+  .tool { flex-direction: column; gap: 0; font-size: 12px }
+}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
 </head><body><div class="shell">
@@ -38,5 +78,5 @@
 <button type="button" class="tool" data-tool="love" aria-pressed="false"><span class="pict">💗</span>Sev</button>
 <button type="button" class="tool" data-tool="party" aria-pressed="false"><span class="pict">🎉</span>Kutla</button>
 </div></section>
-<p class="smallprint">3D oyun pilotu • 7 animasyonlu özgün glTF referans modeli. Sinematik 3D karakter ve gerçek cihaz kalite testi geliştirme aşamasında.</p></div>
+<p class="smallprint">3D oyun pilotu • 7 animasyonlu özgün GLB modeli. Sinematik 3D karakter ve gerçek cihaz kalite testi geliştirme aşamasında.</p></div>
 <script type="module" src="./pati.js"></script></body></html>

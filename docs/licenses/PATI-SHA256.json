@@ -1,0 +1,18 @@
+{
+  "generatedBy": "npm run pati:pack",
+  "generatedAt": "2027-01-01",
+  "assets": {
+    "assets/characters/pati/pati_v01.glb": {
+      "bytes": 36948,
+      "sha256": "3096ee9264026f427b2596f3f7382f90ebbfd7d7d669b7776799e3fba516425f"
+    },
+    "assets/characters/pati/pati_v02.glb": {
+      "bytes": 41856,
+      "sha256": "c5e51e453c430a533170c868a0dc64e0d5e6b3816a22b4337433d1458e4331d6"
+    },
+    "assets/characters/pati/pati_v03.glb": {
+      "bytes": 102952,
+      "sha256": "9126e85d459f97bcfd3ba538bc92be22706cf14d4e112d7c1c52c8d3deecd920"
+    }
+  }
+}
