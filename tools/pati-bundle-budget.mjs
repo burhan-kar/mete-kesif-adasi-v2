@@ -9,7 +9,7 @@ const result = spawnSync(process.execPath, ['tools/pati-offline.mjs', output], {
 });
 assert.equal(result.status, 0, result.stderr || 'Çevrimdışı pilot üretilemedi');
 
-const glbBytes = statSync('assets/characters/pati/pati_v02.glb').size;
+const glbBytes = statSync('assets/characters/pati/pati_v03.glb').size;
 const htmlBytes = statSync(output).size;
 const html = readFileSync(output, 'utf8');
 assert(glbBytes <= 128 * 1024, `Pati GLB mobil bütçeyi aşıyor: ${glbBytes}`);

@@ -1,7 +1,7 @@
 import {build} from 'esbuild';
 import {readFileSync,writeFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
-const model=readFileSync('assets/characters/pati/pati_v02.glb').toString('base64');
+const model=readFileSync('assets/characters/pati/pati_v03.glb').toString('base64');
 const bundle=await build({entryPoints:['pilot-3d/pati.js'],bundle:true,format:'iife',write:false,minify:true,target:['safari15','chrome100']});
 const js='window.patiData="'+model+'";'+bundle.outputFiles[0].text;
 new Function(js);

@@ -154,7 +154,8 @@ function init(){
   addDecor();props=careProps(scene);buildDog();resize();window.addEventListener('resize',resize);
   const query=new URLSearchParams(location.search);
   const requested=query.get('model');
-  loadRealGLB(requested||'../assets/characters/pati/pati_v02.glb',requested?[]:[
+  loadRealGLB(requested||'../assets/characters/pati/pati_v03.glb',requested?[]:[
+    '../assets/characters/pati/pati_v02.glb',
     '../assets/characters/pati/pati_v01.glb',
     '../assets/characters/pati/pati_v01.gltf'
   ]);

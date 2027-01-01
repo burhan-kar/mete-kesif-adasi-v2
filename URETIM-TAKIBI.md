@@ -127,3 +127,8 @@ Alt menüden veya #kaptan ile yakından görünüm. WebGL 2 yoksa çizim göster
 - 29 Aralık 03:53 kontrolü: `main` hâlâ `baeee1e` ve PR #9 başı `dbd2236`; dal `main`den 10 commit ileride, geride değil. Yeni açık issue veya CI başarısızlığı yok; bu nedenle yeni test edilmemiş GLB eklenmedi.
 - 29 Aralık 04:47 kontrolü: `main` değişmedi; PR #9 başı `06449d1`, dal `main`den 11 commit ileride. Açık P0/P1 issue’lar ve profesyonel rig/gerçek cihaz engeli aynı; yeni varlık üretilmedi.
 - 29 Aralık 05:54 kontrolü: `main` yine `baeee1e`; PR #9 başı `69da137`, dal 12 commit ileride ve geride değil. Açık issue seti değişmedi; yetkili modelleme/gerçek cihaz erişimi olmadan yeni varlık eklenmedi.
+
+## 1 Ocak 2027 • Pati v03 kulak deformasyonu
+- 7928737 üzerinden ayrı dal. Özgün v02 modelindeki iç ve dış kulaklara ağırlıklı kemik bağları eklendi. Göz kırpma dışında altı klipte kulak ucu esniyor. Gövde ve kürk için tam iskelet çalışması sürüyor.
+- npm run pati:pack, npm run test:pati ve npm run test:extended geçti. Three.js ile 2204 noktanın dinlenme pozu önceki sürümle karşılaştırıldı. Blender model önizlemesi alındı. GLB 102952 bayt, çevrimdışı HTML 835335 bayt.
+- Gerçek cihaz FPS ve dokunma testi henüz yok. Canlıya alınmadı.

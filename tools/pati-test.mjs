@@ -2,7 +2,7 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import * as T from 'three';
 import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
-const data=readFileSync('assets/characters/pati/pati_v02.glb');
+const data=readFileSync('assets/characters/pati/pati_v03.glb');
 const {scene,animations}=await new GLTFLoader().parseAsync(Uint8Array.from(data).buffer,'');
 const mixer=new T.AnimationMixer(scene);
 let meshes=0;
