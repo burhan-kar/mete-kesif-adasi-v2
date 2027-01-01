@@ -134,3 +134,5 @@ Alt menüden veya #kaptan ile yakından görünüm. WebGL 2 yoksa çizim göster
 - Gerçek cihaz FPS ve dokunma testi henüz yok. Canlıya alınmadı.
 
 - 1 Ocak 2027 doğrulaması: PR #10 taslak olarak açıldı; GitHub Actions #53134525153 tüm GLB yeniden üretim, v03 kulak/skin regresyonu, ağsız pilot ve genişletilmiş ada/ses testlerini başarıyla tamamladı. PR #9’dan ayrı tutuluyor; kuyruk/gövde ve gerçek cihaz QA açık.
+
+- 1 Ocak 2027 • v03 performans ölçüm ekranı: `?perf=1` ile yalnız yerel FPS/ms gösteren, veri göndermeyen HUD eklendi; fiziksel cihaz yerine tarayıcı üzerinde gözlemlenebilir ölçüm sağlar. `main` ve PR #9 korunur; PR #10 dalında test ediliyor.

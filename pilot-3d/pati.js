@@ -22,6 +22,29 @@ scoreEl.textContent=score;soundBtn.textContent=muted?'🔇':'🔊';
 
 function speak(message){if(muted||!('speechSynthesis'in window))return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(message);u.lang='tr-TR';u.rate=.86;u.pitch=1.15;u.volume=.85;const voice=speechSynthesis.getVoices().find(v=>v.localService===true&&v.lang?.toLowerCase().startsWith('tr'));if(!voice)return;u.voice=voice;speechSynthesis.speak(u)}catch(e){}}
 function setMessage(t,positive=false){msg.textContent=t;msg.classList.toggle('ok',positive)}
+const perfMode=new URLSearchParams(location.search).get('perf')==='1';
+const perfHud=perfMode?document.createElement('output'):null;
+let perfStart=performance.now(),perfFrames=0;
+if(perfHud){
+ perfHud.id='pati-perf-hud';
+ perfHud.setAttribute('aria-label','Yerel performans ölçümü');
+ perfHud.style.cssText='position:absolute;left:10px;top:10px;z-index:4;padding:6px 9px;border:2px solid #fff;border-radius:12px;background:#42576bdd;color:#fff;font:700 12px ui-monospace,monospace;pointer-events:none';
+ perfHud.value='FPS --';
+ perfHud.textContent='FPS --';
+ stage.append(perfHud);
+}
+function updatePerfHud(now){
+ if(!perfHud)return;
+ perfFrames++;
+ const elapsed=now-perfStart;
+ if(elapsed>=1000){
+  const fps=Math.round(perfFrames*1000/elapsed);
+  const frameMs=(1000/fps).toFixed(1);
+  perfHud.value=`FPS ${fps} • ${frameMs} ms`;
+  perfHud.textContent=perfHud.value;
+  perfFrames=0;perfStart=now;
+ }
+}
 function sound(kind){if(muted)return;try{const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)return;activeAudio=activeAudio||new Audio();activeAudio.resume();const tones=kind==='win'?[523,659,784,1047]:kind==='error'?[300,245]:[460,560,680];const start=activeAudio.currentTime;tones.forEach((n,i)=>{const o=activeAudio.createOscillator(),g=activeAudio.createGain();o.type='sine';o.frequency.value=n;o.connect(g);g.connect(activeAudio.destination);const t=start+i*.10;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.065,t+.023);g.gain.exponentialRampToValueAtTime(.0001,t+.16);o.start(t);o.stop(t+.17)})}catch(e){}}
 soundBtn.addEventListener('click',()=>{muted=!muted;soundBtn.textContent=muted?'🔇':'🔊';try{localStorage.setItem('mete-pati3d-muted',muted?'yes':'no')}catch(e){}if(muted&&'speechSynthesis'in window)speechSynthesis.cancel();else sound('tap')});
 document.getElementById('speak').addEventListener('click',()=>speak(selected?'Şimdi '+({wash:'Patiyi yıka',feed:'Patiyi besle',love:'Patiyi sev',party:'Kutlama yap'})[selected]+'!':'Patiye yardım etmek için bir eşya seç!'));
@@ -312,6 +335,7 @@ function animate(now=performance.now()){
  requestAnimationFrame(animate);
  const dt=Math.min(.045,(now-last)/1000||.016);last=now;frame++;
  if(!renderer)return;
+ updatePerfHud(now);
  props?.update(dt);
  const t=now*.001;
  if(mixer){
