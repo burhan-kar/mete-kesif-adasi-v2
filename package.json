@@ -8,7 +8,7 @@
     "dev": "npx http-server -c-1 -p 8080 .",
     "audio": "node tools/render-audio.mjs",
     "pati:pack": "node tools/pack-pati-glb.mjs && node tools/pati-glb.mjs && node tools/pati-skin.mjs",
-    "test:pati": "node tools/validate-pati-asset.mjs && node tools/pati-test.mjs && node tools/pati-skin-test.mjs && node tools/pati-mobile-qa.mjs && node tools/pati-bundle-budget.mjs && node tools/pati-integrity.mjs && node tools/pati-runtime-contract.mjs && node tools/pati-performance-test.mjs && node --check pilot-3d/pati.js",
+    "test:pati": "node tools/validate-pati-asset.mjs && node tools/pati-test.mjs && node tools/pati-skin-test.mjs && node tools/pati-mobile-qa.mjs && node tools/pati-bundle-budget.mjs && node tools/pati-integrity.mjs && node tools/pati-runtime-contract.mjs && node tools/pati-performance-test.mjs && node tools/pati-tail-body-test.mjs && node --check pilot-3d/pati.js",
     "pati:offline": "node tools/pati-offline.mjs",
     "test:extended": "node tools/safari-test.mjs && node tools/bay-test.mjs && node tools/voice-local-test.mjs"
   },

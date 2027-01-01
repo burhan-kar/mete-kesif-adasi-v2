@@ -11,6 +11,7 @@ on:
       - "tools/pati-bundle-budget.mjs"
       - "tools/pati-integrity.mjs"
       - "tools/pati-runtime-contract.mjs"
+      - "tools/pati-tail-body-test.mjs"
       - "docs/licenses/PATI-SHA256.json"
       - "docs/licenses/PATI-V01-TEKNIK-VARLIK.md"
       - "tools/safari-test.mjs"
